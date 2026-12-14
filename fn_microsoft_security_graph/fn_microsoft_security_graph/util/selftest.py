@@ -1,4 +1,4 @@
-# (c) Copyright IBM Corp. 2010, 2024. All Rights Reserved.
+# (c) Copyright IBM Corp. 2010, 2026. All Rights Reserved.
 # -*- coding: utf-8 -*-
 # pragma pylint: disable=unused-argument, no-self-use
 """Function implementation
@@ -44,6 +44,9 @@ def selftest_function(opts):
     except IntegrationError as err:
         state = "failure"
         reason = err.value
+    except Exception as err:
+        state = "failure"
+        reason = str(err)
 
     result = {
         "state": state,

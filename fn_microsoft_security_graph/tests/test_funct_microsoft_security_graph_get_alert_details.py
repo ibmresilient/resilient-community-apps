@@ -33,6 +33,16 @@ def call_microsoft_security_graph_get_alert_details_function(circuits, function_
     # Fire a message to the function
     evt = SubmitTestFunction("microsoft_security_graph_get_alert_details", function_params)
     circuits.manager.fire(evt)
+    
+    # circuits will fire an "exception" event if an exception is raised in the FunctionComponent
+    # return this exception if it is raised
+    exception_event = circuits.watcher.wait("exception", parent=None, timeout=timeout)
+    
+    if exception_event is not False:
+        exception = exception_event.args[1]
+        raise exception
+    
+    # else return the FunctionComponent's results
     event = circuits.watcher.wait("microsoft_security_graph_get_alert_details_result", parent=evt, timeout=timeout)
     assert event
     assert isinstance(event.kwargs["result"], FunctionResult)
@@ -61,6 +71,19 @@ class TestMicrosoftSecurityGraphGetAlertDetails:
         mocked_requests_post.return_value = generate_response(content, 200)
         mocked_requests_get.return_value = generate_response(content2, 200)
         ms_helper = MSGraphHelper("ms_token_url", "ms_graph_url", "tenant_id1234", "client_id1234", "client_secret1234")
-        response = ms_helper.ms_graph_session.get("{}/security/alerts/{}".format("ms_graph_url", "1223456788"))
+        response = ms_helper.ms_graph_session.get("{}/security/alerts_v2/{}".format("ms_graph_url", "1223456788"))
 
         assert response.json() == content2
+
+    @patch('fn_microsoft_security_graph.lib.ms_graph_helper.OAuth2ClientCredentialsSession.get')
+    @patch('fn_microsoft_security_graph.lib.ms_graph_helper.OAuth2ClientCredentialsSession.authenticate')
+    def test_get_alert_details_error(self, mocked_requests_post, mocked_requests_get):
+        auth_content = {"access_token": "fake_access_token"}
+        error_content = {"error": {"code": "ResourceNotFound", "message": "Alert not found."}}
+        mocked_requests_post.return_value = generate_response(auth_content, 200)
+        mocked_requests_get.return_value = generate_response(error_content, 404)
+        ms_helper = MSGraphHelper("ms_token_url", "ms_graph_url", "tenant_id1234", "client_id1234", "client_secret1234")
+        response = ms_helper.ms_graph_session.get("{}/security/alerts_v2/{}".format("ms_graph_url", "nonexistent_id"))
+
+        assert response.status_code == 404
+        assert response.json()["error"]["code"] == "ResourceNotFound"

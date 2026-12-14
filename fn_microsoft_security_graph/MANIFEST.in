@@ -2,6 +2,7 @@ include README.md
 include Dockerfile
 include apikey_permissions.txt
 recursive-include fn_microsoft_security_graph/util *
+recursive-include fn_microsoft_security_graph/data *
 include fn_microsoft_security_graph/LICENSE
 include doc/*.md
 include doc/screenshots/*

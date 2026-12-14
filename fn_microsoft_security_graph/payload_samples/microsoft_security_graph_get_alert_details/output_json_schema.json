@@ -22,178 +22,78 @@
         "id": {
           "type": "string"
         },
-        "azureTenantId": {
+        "providerAlertId": {
           "type": "string"
         },
-        "azureSubscriptionId": {},
-        "riskScore": {},
-        "tags": {
-          "type": "array"
-        },
-        "activityGroupName": {},
-        "assignedTo": {},
-        "category": {
+        "incidentId": {
           "type": "string"
         },
-        "closedDateTime": {},
-        "comments": {
-          "type": "array"
-        },
-        "confidence": {},
-        "createdDateTime": {
+        "status": {
           "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "detectionIds": {
-          "type": "array"
-        },
-        "eventDateTime": {
-          "type": "string"
-        },
-        "feedback": {},
-        "incidentIds": {
-          "type": "array"
-        },
-        "lastEventDateTime": {},
-        "lastModifiedDateTime": {
-          "type": "string"
-        },
-        "recommendedActions": {
-          "type": "array"
         },
         "severity": {
           "type": "string"
         },
-        "sourceMaterials": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+        "classification": {
+          "type": "string"
         },
-        "status": {
+        "determination": {
+          "type": "string"
+        },
+        "serviceSource": {
+          "type": "string"
+        },
+        "detectionSource": {
+          "type": "string"
+        },
+        "detectorId": {
+          "type": "string"
+        },
+        "tenantId": {
           "type": "string"
         },
         "title": {
           "type": "string"
         },
-        "vendorInformation": {
-          "type": "object",
-          "properties": {
-            "provider": {
-              "type": "string"
-            },
-            "providerVersion": {},
-            "subProvider": {
-              "type": "string"
-            },
-            "vendor": {
-              "type": "string"
-            }
-          }
+        "description": {
+          "type": "string"
         },
-        "alertDetections": {
+        "recommendedActions": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "assignedTo": {},
+        "alertWebUrl": {
+          "type": "string"
+        },
+        "incidentWebUrl": {
+          "type": "string"
+        },
+        "actorDisplayName": {},
+        "threatDisplayName": {},
+        "threatFamilyName": {},
+        "mitreTechniques": {
           "type": "array"
         },
-        "cloudAppStates": {
+        "createdDateTime": {
+          "type": "string"
+        },
+        "lastUpdateDateTime": {
+          "type": "string"
+        },
+        "resolvedDateTime": {},
+        "firstActivityDateTime": {
+          "type": "string"
+        },
+        "lastActivityDateTime": {
+          "type": "string"
+        },
+        "comments": {
           "type": "array"
         },
-        "fileStates": {
-          "type": "array"
-        },
-        "hostStates": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "fqdn": {
-                "type": "string"
-              },
-              "isAzureAdJoined": {
-                "type": "boolean"
-              },
-              "isAzureAdRegistered": {},
-              "isHybridAzureDomainJoined": {},
-              "netBiosName": {},
-              "os": {
-                "type": "string"
-              },
-              "privateIpAddress": {
-                "type": "string"
-              },
-              "publicIpAddress": {
-                "type": "string"
-              },
-              "riskScore": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "historyStates": {
-          "type": "array"
-        },
-        "investigationSecurityStates": {
-          "type": "array"
-        },
-        "malwareStates": {
-          "type": "array"
-        },
-        "messageSecurityStates": {
-          "type": "array"
-        },
-        "networkConnections": {
-          "type": "array"
-        },
-        "processes": {
-          "type": "array"
-        },
-        "registryKeyStates": {
-          "type": "array"
-        },
-        "securityResources": {
-          "type": "array"
-        },
-        "triggers": {
-          "type": "array"
-        },
-        "userStates": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "aadUserId": {
-                "type": "string"
-              },
-              "accountName": {
-                "type": "string"
-              },
-              "domainName": {
-                "type": "string"
-              },
-              "emailRole": {
-                "type": "string"
-              },
-              "isVpn": {},
-              "logonDateTime": {},
-              "logonId": {},
-              "logonIp": {},
-              "logonLocation": {},
-              "logonType": {},
-              "onPremisesSecurityIdentifier": {},
-              "riskScore": {},
-              "userAccountType": {},
-              "userPrincipalName": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "uriClickSecurityStates": {
-          "type": "array"
-        },
-        "vulnerabilityStates": {
+        "evidence": {
           "type": "array"
         }
       }

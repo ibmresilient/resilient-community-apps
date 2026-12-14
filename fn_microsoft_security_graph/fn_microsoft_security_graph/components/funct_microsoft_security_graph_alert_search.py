@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-# (c) Copyright IBM Corp. 2010, 2024. All Rights Reserved.
+# (c) Copyright IBM Corp. 2010, 2026. All Rights Reserved.
 
 """AppFunction implementation"""
 from time import time
 from logging import getLogger
-from fn_microsoft_security_graph.lib.ms_graph_helper import connect_MSGraph
+from resilient_lib import IntegrationError
+from fn_microsoft_security_graph.lib.ms_graph_helper import connect_MSGraph, parse_graph_api_error
 from resilient_circuits import AppFunctionComponent, FunctionResult, StatusMessage, FunctionError, handler, function
 
 PACKAGE_NAME = "fn_microsoft_security_graph"
@@ -38,14 +39,28 @@ class FunctionComponent(AppFunctionComponent):
 
             LOG.info("microsoft_security_graph_alert_search_query: %s", alert_search_query)
 
-            # If alert_search_query does not equal None then start_query equals "?$"
-            start_query = "?$" if alert_search_query else ""
+            query = ""
+            if alert_search_query:
+                cleaned_query = alert_search_query.strip()
+                if cleaned_query.lstrip("?$").rstrip("=") == "filter":
+                    cleaned_query = ""
+                if cleaned_query:
+                    if cleaned_query.startswith("?$"):
+                        query = cleaned_query
+                    elif cleaned_query.startswith("?"):
+                        query = "?$" + cleaned_query[1:].lstrip("$")
+                    elif cleaned_query.startswith("$"):
+                        query = "?$" + cleaned_query[1:]
+                    else:
+                        query = "?$" + cleaned_query
 
-            response = self.ms_graph_helper.ms_graph_session.get(
-                "{}/security/alerts/{}{}".format(self.options.get("microsoft_graph_url"), start_query, alert_search_query))
+            url = "{}/security/alerts_v2{}".format(self.options.get("microsoft_graph_url"), query)
+            response = self.ms_graph_helper.ms_graph_session.get(url)
 
-            if not response:
-                raise FunctionError("Request failed, please check the LOG.")
+            if response.status_code >= 300:
+                error_msg = parse_graph_api_error(response)
+                LOG.error("GET request to %s failed: %s", url, error_msg)
+                raise IntegrationError(error_msg)
 
             yield StatusMessage("Microsoft security graph alert search function complete...")
 

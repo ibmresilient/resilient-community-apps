@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# (c) Copyright IBM Corp. 2010, 2024. All Rights Reserved.
-# Generated with resilient-sdk v51.0.2.2.1096
+# (c) Copyright IBM Corp. 2010, 2026. All Rights Reserved.
+# Generated with resilient-sdk v51.0.9.1
 
 """Generate the SOAR customizations required for fn_microsoft_security_graph"""
 
@@ -27,6 +27,7 @@ def codegen_reload_data():
         ],
         "functions": [
             u"microsoft_security_graph_alert_search",
+            u"microsoft_security_graph_get_alert_comments",
             u"microsoft_security_graph_get_alert_details",
             u"microsoft_security_graph_update_alert"
         ],
@@ -50,9 +51,18 @@ def codegen_reload_data():
         "datatables": [],
         "automatic_tasks": [],
         "scripts": [
-            u"Convert json to rich text"
+            u"Convert json to rich text",
+            u"Microsoft Security Graph Alert Search - post process",
+            u"Microsoft Security Graph Get Alert Details - post process",
+            u"Microsoft Security Graph Resolve Alert - post process",
+            u"Microsoft Security Graph Update Alert - post process"
         ],
-        "playbooks": [],
+        "playbooks": [
+            u"example_microsoft_security_graph_alert_search_pb",
+            u"example_microsoft_security_graph_get_alert_details_pb",
+            u"example_microsoft_security_graph_resolve_alert_pb",
+            u"example_microsoft_security_graph_update_alert_pb"
+        ]
     }
 
 
@@ -61,13 +71,14 @@ def customization_data(client=None):
     Returns a Generator of ImportDefinitions (Customizations).
     Install them using `resilient-circuits customize`
 
-    IBM SOAR Platform Version: 51.0.0.0.9340
+    IBM SOAR Platform Version: 51.0.9.0.20848
 
     Contents:
     - Message Destinations:
         - microsoft_security_graph_message_destination
     - Functions:
         - microsoft_security_graph_alert_search
+        - microsoft_security_graph_get_alert_comments
         - microsoft_security_graph_get_alert_details
         - microsoft_security_graph_update_alert
     - Workflows:
@@ -75,6 +86,11 @@ def customization_data(client=None):
         - example_microsoft_security_graph_get_alert_details
         - example_microsoft_security_graph_resolve_alert
         - example_microsoft_security_graph_update_alert
+    - Playbooks:
+        - example_microsoft_security_graph_alert_search_pb
+        - example_microsoft_security_graph_get_alert_details_pb
+        - example_microsoft_security_graph_resolve_alert_pb
+        - example_microsoft_security_graph_update_alert_pb
     - Rules:
         - Example: Microsoft Security Graph Alert Search
         - Example: Microsoft Security Graph Get Details
@@ -84,6 +100,10 @@ def customization_data(client=None):
         - microsoft_security_graph_alert_id
     - Scripts:
         - Convert json to rich text
+        - Microsoft Security Graph Alert Search - post process
+        - Microsoft Security Graph Get Alert Details - post process
+        - Microsoft Security Graph Resolve Alert - post process
+        - Microsoft Security Graph Update Alert - post process
     """
 
     res_file = os.path.join(os.path.dirname(__file__), RES_FILE)

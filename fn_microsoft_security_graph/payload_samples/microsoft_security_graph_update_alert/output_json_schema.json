@@ -16,6 +16,34 @@
     "run_time": {
       "type": "number"
     },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "patch": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "error": {}
+          }
+        },
+        "comments": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "posted": {
+              "type": "number"
+            },
+            "errors": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    },
     "content": {
       "type": "object",
       "properties": {
@@ -25,183 +53,71 @@
         "id": {
           "type": "string"
         },
-        "azureTenantId": {
+        "providerAlertId": {
           "type": "string"
         },
-        "azureSubscriptionId": {
+        "incidentId": {
           "type": "string"
         },
-        "riskScore": {},
-        "tags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "activityGroupName": {},
-        "assignedTo": {
+        "status": {
           "type": "string"
-        },
-        "category": {
-          "type": "string"
-        },
-        "closedDateTime": {},
-        "comments": {
-          "type": "array"
-        },
-        "confidence": {},
-        "createdDateTime": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "detectionIds": {
-          "type": "array"
-        },
-        "eventDateTime": {
-          "type": "string"
-        },
-        "feedback": {},
-        "incidentIds": {
-          "type": "array"
-        },
-        "lastEventDateTime": {},
-        "lastModifiedDateTime": {
-          "type": "string"
-        },
-        "recommendedActions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
         },
         "severity": {
           "type": "string"
         },
-        "sourceMaterials": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+        "classification": {
+          "type": "string"
         },
-        "status": {
+        "determination": {
+          "type": "string"
+        },
+        "serviceSource": {
+          "type": "string"
+        },
+        "detectionSource": {
+          "type": "string"
+        },
+        "detectorId": {
+          "type": "string"
+        },
+        "tenantId": {
           "type": "string"
         },
         "title": {
           "type": "string"
         },
-        "CustomProperties": {
+        "description": {
           "type": "string"
         },
-        "vendorInformation": {
-          "type": "object",
-          "properties": {
-            "provider": {
-              "type": "string"
-            },
-            "providerVersion": {},
-            "subProvider": {
-              "type": "string"
-            },
-            "vendor": {
-              "type": "string"
-            }
-          }
+        "category": {
+          "type": "string"
         },
-        "alertDetections": {
+        "assignedTo": {
+          "type": "string"
+        },
+        "alertWebUrl": {
+          "type": "string"
+        },
+        "incidentWebUrl": {
+          "type": "string"
+        },
+        "createdDateTime": {
+          "type": "string"
+        },
+        "lastUpdateDateTime": {
+          "type": "string"
+        },
+        "resolvedDateTime": {},
+        "comments": {
           "type": "array"
         },
-        "cloudAppStates": {
-          "type": "array"
-        },
-        "fileStates": {
-          "type": "array"
-        },
-        "hostStates": {
-          "type": "array"
-        },
-        "historyStates": {
-          "type": "array"
-        },
-        "investigationSecurityStates": {
-          "type": "array"
-        },
-        "malwareStates": {
-          "type": "array"
-        },
-        "messageSecurityStates": {
-          "type": "array"
-        },
-        "networkConnections": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "applicationName": {},
-              "destinationAddress": {},
-              "destinationDomain": {},
-              "destinationLocation": {},
-              "destinationPort": {
-                "type": "string"
-              },
-              "destinationUrl": {},
-              "direction": {},
-              "domainRegisteredDateTime": {},
-              "localDnsName": {},
-              "natDestinationAddress": {},
-              "natDestinationPort": {},
-              "natSourceAddress": {},
-              "natSourcePort": {},
-              "protocol": {
-                "type": "string"
-              },
-              "riskScore": {},
-              "sourceAddress": {
-                "type": "string"
-              },
-              "sourceLocation": {
-                "type": "string"
-              },
-              "sourcePort": {},
-              "status": {},
-              "urlParameters": {}
-            }
-          }
-        },
-        "processes": {
-          "type": "array"
-        },
-        "registryKeyStates": {
-          "type": "array"
-        },
-        "securityResources": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "resource": {
-                "type": "string"
-              },
-              "resourceType": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "triggers": {
-          "type": "array"
-        },
-        "userStates": {
-          "type": "array"
-        },
-        "uriClickSecurityStates": {
-          "type": "array"
-        },
-        "vulnerabilityStates": {
+        "evidence": {
           "type": "array"
         }
       }
+    },
+    "comments": {
+      "type": "array"
     },
     "success": {
       "type": "boolean"

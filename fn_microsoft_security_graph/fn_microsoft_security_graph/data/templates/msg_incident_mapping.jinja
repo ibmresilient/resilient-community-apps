@@ -3,9 +3,9 @@
       "format":"html",
       "content": "{{description | js}}"
    },
-   {# ds_to_millis expectes the data paramater to be a string datetime in the following format 05/17/2017 17:07:59 -#}
+   {# ds_to_millis expects the data parameter to be a string datetime in ISO 8601 format -#}
    "discovered_date": {{ ds_to_millis(createdDateTime) }},
-   "name": "Microsoft Security Graph Alert: {{eventDateTime}}",
+   "name": "Microsoft Security Graph Alert: {{title}}",
    "properties": {
       "microsoft_security_graph_alert_id": "{{ id }}"
    }

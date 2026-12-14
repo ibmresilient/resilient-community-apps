@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-# (c) Copyright IBM Corp. 2010, 2024. All Rights Reserved.
+# (c) Copyright IBM Corp. 2010, 2026. All Rights Reserved.
 
 """AppFunction implementation"""
 from time import time
 from logging import getLogger
-from resilient_lib import validate_fields
-from fn_microsoft_security_graph.lib.ms_graph_helper import connect_MSGraph
+from resilient_lib import validate_fields, IntegrationError
+from fn_microsoft_security_graph.lib.ms_graph_helper import connect_MSGraph, parse_graph_api_error
 from resilient_circuits import AppFunctionComponent, FunctionResult, StatusMessage, FunctionError, handler, function
 
 PACKAGE_NAME = "fn_microsoft_security_graph"
@@ -42,10 +42,12 @@ class FunctionComponent(AppFunctionComponent):
             LOG.info("microsoft_security_graph_alert_id: %s", alert_id)
 
             response = self.ms_graph_helper.ms_graph_session.get(
-                "{}/security/alerts/{}".format(self.options.get("microsoft_graph_url"), alert_id))
+                "{}/security/alerts_v2/{}".format(self.options.get("microsoft_graph_url"), alert_id))
 
-            if not response:
-                raise FunctionError("Request failed, please check the LOG.")
+            if response.status_code >= 300:
+                error_msg = parse_graph_api_error(response)
+                LOG.error("GET request to alerts_v2/%s failed: %s", alert_id, error_msg)
+                raise IntegrationError(error_msg)
 
             yield StatusMessage("Microsoft security graph get alert details function complete...")
             results = {
