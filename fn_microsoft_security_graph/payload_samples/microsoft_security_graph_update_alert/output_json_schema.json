@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema",
+  "type": "object",
+  "properties": {
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "microsoft_security_graph_alert_id": {
+          "type": "string"
+        },
+        "microsoft_security_graph_alert_data": {
+          "type": "string"
+        }
+      }
+    },
+    "run_time": {
+      "type": "number"
+    },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "patch": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "error": {}
+          }
+        },
+        "comments": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "posted": {
+              "type": "number"
+            },
+            "errors": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "providerAlertId": {
+          "type": "string"
+        },
+        "incidentId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "determination": {
+          "type": "string"
+        },
+        "serviceSource": {
+          "type": "string"
+        },
+        "detectionSource": {
+          "type": "string"
+        },
+        "detectorId": {
+          "type": "string"
+        },
+        "tenantId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "assignedTo": {
+          "type": "string"
+        },
+        "alertWebUrl": {
+          "type": "string"
+        },
+        "incidentWebUrl": {
+          "type": "string"
+        },
+        "createdDateTime": {
+          "type": "string"
+        },
+        "lastUpdateDateTime": {
+          "type": "string"
+        },
+        "resolvedDateTime": {},
+        "comments": {
+          "type": "array"
+        },
+        "evidence": {
+          "type": "array"
+        }
+      }
+    },
+    "comments": {
+      "type": "array"
+    },
+    "success": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[
+  "fn_microsoft_security_graph",
+  "fn_abuseipdb",
+  "rc_data_feed_plugin_odbcfeed",
+  "rc_data_feed",
+  "fn_qradar_enhanced_data",
+  "fn_exchange_online",
+  "fn_timer",
+  "fn_service_now"
+]
