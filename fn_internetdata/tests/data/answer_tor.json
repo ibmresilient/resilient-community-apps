@@ -1,0 +1,52 @@
+{
+  "ip": "185.220.101.1",
+  "hostname": "berlin01.tor-exit.artikel10.org",
+  "location": {
+    "continent": "EU",
+    "country": "DE",
+    "country_name": "Germany",
+    "region": "State of Berlin",
+    "city": "Berlin",
+    "postal_code": "10119",
+    "latitude": 52.52437,
+    "longitude": 13.41053,
+    "timezone": "Europe/Berlin"
+  },
+  "asn": {
+    "asn": 60729,
+    "name": "Stiftung Erneuerbare Freiheit",
+    "prefix": "185.220.101.0/24",
+    "type": "hosting"
+  },
+  "company": {
+    "name": "Artikel10 e.V.",
+    "type": "business"
+  },
+  "abuse": {
+    "email": "abuse@artikel10.org",
+    "name": "Artikel10 e.V. Abuse Handling"
+  },
+  "is_bogon": false,
+  "is_vpn": false,
+  "is_tor": true,
+  "is_relay": false,
+  "is_hosting": true,
+  "is_resproxy": true,
+  "is_dcproxy": false,
+  "is_ispproxy": false,
+  "is_mobproxy": false,
+  "is_pubproxy": true,
+  "is_anycast": false,
+  "vpn": {},
+  "tor": {
+    "provider": "",
+    "provider_name": "",
+    "confidence": "high",
+    "last_seen": "2026-12-16"
+  },
+  "hosted_domains": [
+    "artikel10.org",
+    "tor-exit.artikel10.org"
+  ],
+  "cap_reached": false
+}
