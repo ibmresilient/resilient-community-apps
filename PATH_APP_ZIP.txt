@@ -1,1 +1,1 @@
-https://na.artifactory.swg-devops.com/artifactory/sec-resilient-team-integrations-generic-local/fn_microsoft_security_graph/main/1.3/app-fn_microsoft_security_graph-1.3.0-55060.zip
+https://na.artifactory.swg-devops.com/artifactory/sec-resilient-team-integrations-generic-local/rc_data_feed/main/3.3/app-rc_data_feed-3.3.4-55352.zip

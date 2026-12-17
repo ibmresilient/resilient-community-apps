@@ -444,12 +444,18 @@ class Reload(object):
         conditions = []
 
         if min_inc_id:
-            condition = {
-                    "method": "gte",
-                    "field_name": "id",
-                    "value": min_inc_id
-            }
-            conditions.append(condition)
+            conditions.append({
+                "method": "gte",
+                "field_name": "id",
+                "value": min_inc_id
+            })
+
+        if max_inc_id and max_inc_id != sys.maxsize:
+            conditions.append({
+                "method": "lte",
+                "field_name": "id",
+                "value": max_inc_id
+            })
 
         if conditions:
             query['filters'] = [{
@@ -467,6 +473,8 @@ class Reload(object):
             for result in data:
                 if result['id'] <= max_inc_id:
                     yield result
+                else:
+                    return
 
             query['start'] = len(data) + query['start']
 

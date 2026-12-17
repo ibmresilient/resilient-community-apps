@@ -6,7 +6,7 @@ from setuptools import find_packages, setup
 setup(
     name="rc_data_feed",
     display_name="Data Feeder for SOAR",
-    version="3.3.3",
+    version="3.3.4",
     license="MIT",
     author="IBM SOAR",
     author_email="",
