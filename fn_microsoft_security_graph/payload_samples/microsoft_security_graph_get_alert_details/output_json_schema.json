@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema",
+  "type": "object",
+  "properties": {
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "microsoft_security_graph_alert_id": {
+          "type": "string"
+        }
+      }
+    },
+    "run_time": {
+      "type": "number"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "providerAlertId": {
+          "type": "string"
+        },
+        "incidentId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "determination": {
+          "type": "string"
+        },
+        "serviceSource": {
+          "type": "string"
+        },
+        "detectionSource": {
+          "type": "string"
+        },
+        "detectorId": {
+          "type": "string"
+        },
+        "tenantId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "recommendedActions": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "assignedTo": {},
+        "alertWebUrl": {
+          "type": "string"
+        },
+        "incidentWebUrl": {
+          "type": "string"
+        },
+        "actorDisplayName": {},
+        "threatDisplayName": {},
+        "threatFamilyName": {},
+        "mitreTechniques": {
+          "type": "array"
+        },
+        "createdDateTime": {
+          "type": "string"
+        },
+        "lastUpdateDateTime": {
+          "type": "string"
+        },
+        "resolvedDateTime": {},
+        "firstActivityDateTime": {
+          "type": "string"
+        },
+        "lastActivityDateTime": {
+          "type": "string"
+        },
+        "comments": {
+          "type": "array"
+        },
+        "evidence": {
+          "type": "array"
+        }
+      }
+    },
+    "success": {
+      "type": "boolean"
+    }
+  }
+}

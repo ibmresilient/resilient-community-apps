@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "microsoft_security_graph_alert_id": "da637551227677560813_-961444813",
+    "microsoft_security_graph_alert_data": "{\"assignedTo\": \"analyst@contoso.com\", \"status\": \"inProgress\", \"severity\": \"high\", \"comments\": [{\"comment\": \"Investigating suspicious file execution.\"}]}"
+  },
+  "run_time": 0.457,
+  "operations": {
+    "patch": {
+      "success": true,
+      "error": null
+    },
+    "comments": {
+      "success": true,
+      "posted": 1,
+      "errors": []
+    }
+  },
+  "content": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2/$entity",
+    "id": "da637551227677560813_-961444813",
+    "providerAlertId": "da637551227677560813_-961444813",
+    "incidentId": "28282",
+    "status": "inProgress",
+    "severity": "high",
+    "classification": "unknown",
+    "determination": "unknown",
+    "serviceSource": "microsoftDefenderForEndpoint",
+    "detectionSource": "antivirus",
+    "detectorId": "e0da400f-affd-43ef-b1d5-afc2eb6f2756",
+    "tenantId": "b3c1b5fc-828c-45fa-a1e1-10d74f6d6e9c",
+    "title": "Suspicious execution of hidden file",
+    "description": "A hidden file has been launched. This activity could indicate a compromised host.",
+    "category": "DefenseEvasion",
+    "assignedTo": "analyst@contoso.com",
+    "alertWebUrl": "https://security.microsoft.com/alerts/da637551227677560813_-961444813",
+    "incidentWebUrl": "https://security.microsoft.com/incidents/28282",
+    "createdDateTime": "2024-04-27T12:19:27.721Z",
+    "lastUpdateDateTime": "2024-05-02T14:19:01.326Z",
+    "resolvedDateTime": null,
+    "comments": [],
+    "evidence": []
+  },
+  "comments": [
+    {
+      "comment": "Investigating suspicious file execution.",
+      "createdByDisplayName": "analyst@contoso.com",
+      "createdDateTime": "2024-05-02T14:19:01.326Z"
+    }
+  ],
+  "success": true
+}
