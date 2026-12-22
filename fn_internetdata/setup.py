@@ -33,10 +33,10 @@ setup(
     description="Enrich IP Address artifacts with InternetData: location, network, company, abuse contact and anonymity flags",
     long_description="""Looks up an IP address with InternetData and writes the answer as a note on the incident. \\
 The answer covers:
-<br>- where the address is, to the city
+<br>- where the address is, to the city, and the venue its network serves
 <br>- the network and ASN announcing it, and the company that uses it
 <br>- its abuse contact
-<br>- whether it is a VPN, a residential, datacenter, ISP, mobile or public proxy, a Tor exit, a privacy relay or hosting""",
+<br>- whether it is a VPN, a residential, datacenter, ISP, mobile or public proxy, a Tor node, a privacy relay or hosting""",
     install_requires=[
         "resilient-circuits>=51.0.7.2.0"
     ],

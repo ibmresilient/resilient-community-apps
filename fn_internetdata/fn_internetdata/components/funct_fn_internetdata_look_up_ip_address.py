@@ -22,7 +22,7 @@ class FunctionComponent(AppFunctionComponent):
     def _app_function(self, fn_inputs):
         """
         Function: Looks up an IP address with InternetData: its location, network and ASN, the company, the abuse
-        contact, and whether it is a VPN, a proxy, a Tor exit, a privacy relay or hosting.
+        contact, and whether it is a VPN, a proxy, a Tor node, a privacy relay or hosting.
         Inputs:
             -   fn_inputs.internetdata_ip
         """
