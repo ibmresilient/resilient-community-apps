@@ -1,0 +1,512 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "reason": {},
+    "content": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string"
+        },
+        "is_bogon": {
+          "type": "boolean"
+        },
+        "is_vpn": {
+          "type": "boolean"
+        },
+        "is_tor": {
+          "type": "boolean"
+        },
+        "is_relay": {
+          "type": "boolean"
+        },
+        "is_resproxy": {
+          "type": "boolean"
+        },
+        "is_dcproxy": {
+          "type": "boolean"
+        },
+        "is_mobproxy": {
+          "type": "boolean"
+        },
+        "is_ispproxy": {
+          "type": "boolean"
+        },
+        "is_pubproxy": {
+          "type": "boolean"
+        },
+        "is_hosting": {
+          "type": "boolean"
+        },
+        "is_cdn": {
+          "type": "boolean"
+        },
+        "is_bot": {
+          "type": "boolean"
+        },
+        "is_anycast": {
+          "type": "boolean"
+        },
+        "is_carrier": {
+          "type": "boolean"
+        },
+        "is_satellite": {
+          "type": "boolean"
+        },
+        "is_ssh": {
+          "type": "boolean"
+        },
+        "is_smtp": {
+          "type": "boolean"
+        },
+        "is_web": {
+          "type": "boolean"
+        },
+        "is_dns_resolver": {
+          "type": "boolean"
+        },
+        "is_bittorrent": {
+          "type": "boolean"
+        },
+        "is_place": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "continent": {
+              "type": "string"
+            },
+            "continent_name": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "country_name": {
+              "type": "string"
+            },
+            "timezone": {
+              "type": "string"
+            },
+            "currency_code": {
+              "type": "string"
+            },
+            "currency_name": {
+              "type": "string"
+            },
+            "currency_symbol": {
+              "type": "string"
+            },
+            "flag_emoji": {
+              "type": "string"
+            },
+            "flag_unicode": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "region_code": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            },
+            "accuracy_radius": {
+              "type": "integer"
+            },
+            "geoname_id": {
+              "type": "string"
+            },
+            "dma_code": {
+              "type": "string"
+            },
+            "last_changed": {
+              "type": "string"
+            }
+          }
+        },
+        "vpn": {
+          "type": "object",
+          "properties": {}
+        },
+        "tor": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "provider_name": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "last_seen": {
+              "type": "string"
+            }
+          }
+        },
+        "relay": {
+          "type": "object",
+          "properties": {}
+        },
+        "resproxy": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "provider_name": {
+              "type": "string"
+            },
+            "first_seen": {
+              "type": "string"
+            },
+            "last_seen": {
+              "type": "string"
+            },
+            "hits": {
+              "type": "integer"
+            },
+            "hits_days_pct": {
+              "type": "integer"
+            },
+            "providers_num": {
+              "type": "integer"
+            }
+          }
+        },
+        "dcproxy": {
+          "type": "object",
+          "properties": {}
+        },
+        "mobproxy": {
+          "type": "object",
+          "properties": {}
+        },
+        "ispproxy": {
+          "type": "object",
+          "properties": {}
+        },
+        "pubproxy": {
+          "type": "object",
+          "properties": {
+            "entry": {
+              "type": "boolean"
+            },
+            "exit": {
+              "type": "boolean"
+            },
+            "protocols": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "num_ports": {
+              "type": "integer"
+            },
+            "num_proxies": {
+              "type": "integer"
+            },
+            "last_seen": {
+              "type": "string"
+            },
+            "last_usable": {
+              "type": "string"
+            }
+          }
+        },
+        "hosting": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "provider_name": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "last_seen": {
+              "type": "string"
+            }
+          }
+        },
+        "cdn": {
+          "type": "object",
+          "properties": {}
+        },
+        "bot": {
+          "type": "object",
+          "properties": {}
+        },
+        "carrier": {
+          "type": "object",
+          "properties": {}
+        },
+        "satellite": {
+          "type": "object",
+          "properties": {}
+        },
+        "ssh": {
+          "type": "object",
+          "properties": {}
+        },
+        "smtp": {
+          "type": "object",
+          "properties": {}
+        },
+        "web": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "port": {
+                "type": "integer"
+              },
+              "tls_ok": {
+                "type": "boolean"
+              },
+              "session_ok": {
+                "type": "boolean"
+              },
+              "status_code": {
+                "type": "integer"
+              },
+              "server": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "cert_subject_cn": {
+                "type": "string"
+              },
+              "cert_subject_o": {
+                "type": "string"
+              },
+              "cert_issuer_dn": {
+                "type": "string"
+              },
+              "cert_browser_trusted": {
+                "type": "boolean"
+              },
+              "tls_version": {
+                "type": "string"
+              },
+              "first_seen": {
+                "type": "string"
+              },
+              "last_seen": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "dns_resolver": {
+          "type": "object",
+          "properties": {}
+        },
+        "bittorrent": {
+          "type": "object",
+          "properties": {}
+        },
+        "place": {
+          "type": "object",
+          "properties": {}
+        },
+        "asn": {
+          "type": "object",
+          "properties": {
+            "asn": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "rpki_status": {
+              "type": "string"
+            }
+          }
+        },
+        "company": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          }
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "abuse": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "network": {
+              "type": "string"
+            },
+            "validated": {
+              "type": "boolean"
+            },
+            "unvalidated_since": {
+              "type": "string"
+            }
+          }
+        },
+        "whois": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "org": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "abuse_email": {
+              "type": "string"
+            },
+            "asn": {
+              "type": "integer"
+            }
+          }
+        },
+        "rwhois": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "abuse_email": {
+              "type": "string"
+            }
+          }
+        },
+        "detections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "raw": {},
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "internetdata_ip": {
+          "type": "string"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "package_version": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "execution_time_ms": {
+          "type": "integer"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-04/schema#"
+}
