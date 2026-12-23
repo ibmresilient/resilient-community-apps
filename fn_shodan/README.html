@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="Siemplify" href="../fn_siemplify/README.html"><link rel="prev" title="Shadowserver" href="../fn_shadowserver/README.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="Data Feed Extension" href="../rc_data_feed/README.html"><link rel="prev" title="IBM Security QRadar SOAR Apps" href="../index.html">
         <link rel="prefetch" href="../_static/IBM_Security_Light.png" as="image">
         <link rel="prefetch" href="../_static/IBM_Security_Dark.png" as="image">
 
@@ -200,7 +200,8 @@
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">New and Recently Updated Apps</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Shodan</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc_data_feed/README.html">Data Feed Extension</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_microsoft_security_graph/README.html">Microsoft Security Graph Integration for SOAR</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_abuseipdb/README.html">AbuseIPDB</a></li>
@@ -208,19 +209,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../fn_qradar_enhanced_data/README.html">QRadar Enhanced Data Migration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_exchange_online/README.html">Microsoft Exchange Online</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_timer/README.html">Timer Function</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../fn_service_now/README.html">ServiceNow</a><input aria-label="Toggle navigation of ServiceNow" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../fn_service_now/docs/install_guide/README.html">ServiceNow Installation Guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../fn_service_now/docs/customize_snow_guide/README.html">ServiceNow Customization Guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../fn_service_now/docs/customize_resilient_guide/README.html">SOAR Customization Guide</a></li>
-</ul>
-</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">App Development</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../docs/python_api.html">IBM SOAR Python Documentation</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">All Apps</span></p>
-<ul class="current">
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../fn_bitsight_cyber_insurance/README.html">BitSight Cyber Insurance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_algosec/README.html">AlgoSec</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_alienvault_otx/README.html">AlienVault OTX</a></li>
@@ -316,8 +311,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../fn_sentinelone/README.html">SentinelOne</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_sep/README.html">Symantec Endpoint Protection</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_search_for_py2/README.html">Search for Python 2</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fn_service_now/README.html">ServiceNow</a><input aria-label="Toggle navigation of ServiceNow" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fn_service_now/docs/install_guide/README.html">ServiceNow Installation Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fn_service_now/docs/customize_snow_guide/README.html">ServiceNow Customization Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fn_service_now/docs/customize_resilient_guide/README.html">SOAR Customization Guide</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_shadowserver/README.html">Shadowserver</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Shodan</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_siemplify/README.html">Siemplify</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_slack/README.html">Slack</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fn_snapshot_url/README.html">Snapshot URL</a></li>
@@ -390,33 +390,61 @@
         </div>
         <article role="main" id="furo-main-content">
           <!--
-  This Install README.md is generated by running:
-  "resilient-sdk docgen -p fn_shodan --install-guide"
+  This README.md is generated by running:
+  "resilient-sdk docgen -p fn_shodan"
+
+  This file was generated with resilient-sdk v51.0.9.2
 
   It is best edited using a Text Editor with a Markdown Previewer. VS Code
   is a good example. Checkout https://guides.github.com/features/mastering-markdown/
   for tips on writing with Markdown
 
+  All fields followed by "::CHANGE_ME::"" should be manually edited
+
   If you make manual edits and run docgen again, a .bak file will be created
 
   Store any screenshots in the "doc/screenshots" directory and reference them like:
-  ![screenshot: screenshot_1](./doc/screenshots/screenshot_1.png)
+  ![screenshot: screenshot_1](./screenshots/screenshot_1.png)
+
+  NOTE: If your app is available in the container-format only, there is no need to mention the integration server in this readme.
 -->
 <section id="shodan">
 <h1>Shodan<a class="headerlink" href="#shodan" title="Link to this heading">¶</a></h1>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="#release-notes"><span class="xref myst">Release Notes</span></a></p></li>
-<li><p><a class="reference internal" href="#overview"><span class="xref myst">Overview</span></a></p></li>
-<li><p><a class="reference internal" href="#requirements"><span class="xref myst">Requirements</span></a></p></li>
-<li><p><a class="reference internal" href="#installation-app-host"><span class="xref myst">Installation (App Host)</span></a></p></li>
-<li><p><a class="reference internal" href="#installation-integration-server"><span class="xref myst">Installation (Integration Server)</span></a></p></li>
-<li><p><a class="reference internal" href="#uninstall"><span class="xref myst">Uninstall</span></a></p></li>
-<li><p><a class="reference internal" href="#troubleshooting"><span class="xref myst">Troubleshooting</span></a></p></li>
-<li><p><a class="reference internal" href="#support"><span class="xref myst">Support</span></a></p></li>
+<li><p><a class="reference internal" href="#overview"><span class="xref myst">Overview</span></a></p>
+<ul>
+<li><p><a class="reference internal" href="#key-features"><span class="xref myst">Key Features</span></a></p></li>
 </ul>
+</li>
+<li><p><a class="reference internal" href="#requirements"><span class="xref myst">Requirements</span></a></p>
+<ul>
+<li><p><a class="reference internal" href="#soar-platform"><span class="xref myst">SOAR platform</span></a></p></li>
+<li><p><a class="reference internal" href="#cloud-pak-for-security"><span class="xref myst">Cloud Pak for Security</span></a></p></li>
+<li><p><a class="reference internal" href="#proxy-server"><span class="xref myst">Proxy Server</span></a></p></li>
+<li><p><a class="reference internal" href="#python-environment"><span class="xref myst">Python Environment</span></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#installation"><span class="xref myst">Installation</span></a></p>
+<ul>
+<li><p><a class="reference internal" href="#install"><span class="xref myst">Install</span></a></p></li>
+<li><p><a class="reference internal" href="#app-configuration"><span class="xref myst">App Configuration</span></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#function---shodan-lookup"><span class="xref myst">Function - Shodan Lookup</span></a></p></li>
+<li><p><a class="reference internal" href="#rules"><span class="xref myst">Rules</span></a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting--support"><span class="xref myst">Troubleshooting &amp; Support</span></a></p></li>
+</ul>
+</section>
 <hr class="docutils" />
 <section id="release-notes">
 <h2>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h2>
+<!--
+  Specify all changes in this release. Do not remove the release
+  notes of a previous release
+-->
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -426,21 +454,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>2.0.1</p></td>
+<tr class="row-even"><td><p>2.0.2</p></td>
+<td><p>12/2026</p></td>
+<td><p>Updated minimum requirements: Python 3.11, <code class="docutils literal notranslate"><span class="pre">resilient-lib&gt;=51.0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">shodan&gt;=1.31.0</span></code>. Removed unused <code class="docutils literal notranslate"><span class="pre">requests-file</span></code> dependency. Refresh the Dockerfile with latest resilient-sdk v51.0.9.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.0.1</p></td>
 <td><p>03/2025</p></td>
 <td><p>Converted example workflows to python3</p></td>
 </tr>
-<tr class="row-odd"><td><p>2.0.0</p></td>
+<tr class="row-even"><td><p>2.0.0</p></td>
 <td><p>09/2020</p></td>
-<td><p>Added support for App Host, Changed message destination from <code class="docutils literal notranslate"><span class="pre">shodan</span></code> to <code class="docutils literal notranslate"><span class="pre">fn_shodan</span></code>, Changed app config section from <code class="docutils literal notranslate"><span class="pre">[shodan]</span></code> to <code class="docutils literal notranslate"><span class="pre">[fn_shodan]</span></code>,</p></td>
+<td><p>Added support for App Host, Changed message destination from <code class="docutils literal notranslate"><span class="pre">shodan</span></code> to <code class="docutils literal notranslate"><span class="pre">fn_shodan</span></code>, Changed app config section from <code class="docutils literal notranslate"><span class="pre">[shodan]</span></code> to <code class="docutils literal notranslate"><span class="pre">[fn_shodan]</span></code>, Added proxy support. Added the configs <code class="docutils literal notranslate"><span class="pre">http_proxy</span></code> and <code class="docutils literal notranslate"><span class="pre">https_proxy</span></code>, Added example Rule: <code class="docutils literal notranslate"><span class="pre">Example:</span> <span class="pre">Shodan</span> <span class="pre">Host</span> <span class="pre">Lookup</span></code>, Added example Workflow: <code class="docutils literal notranslate"><span class="pre">example_shodan_host_lookup</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.0.0</p></td>
+<td><p>12/2018</p></td>
+<td><p>Initial Release</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                Added proxy support. Added the configs `http_proxy` and `https_proxy`, Added example Rule: `Example: Shodan Host Lookup`, Added example Workflow: `example_shodan_host_lookup`|
-</pre></div>
-</div>
-<p>| 1.0.0 | 12/2018 | Initial Release |</p>
 </section>
 <hr class="docutils" />
 <section id="overview">
@@ -454,69 +486,115 @@
 <p>This is a simple function which takes IP Address artifacts and returns the results from https://www.shodan.io/.</p>
 <p>It will update the description of the artifact and add a note to the incident with the Vulnerabilities, Ports and more from Shodan.</p>
 <p>You will need an API key for Shodan - https://developer.shodan.io/billing/signup</p>
+<section id="key-features">
+<h3>Key Features<a class="headerlink" href="#key-features" title="Link to this heading">¶</a></h3>
+<!--
+  List the Key Features of the Integration
+-->
+<ul class="simple">
+<li><p>Look up IP Address artifacts in Shodan</p></li>
+<li><p>Update the artifact description with the Shodan results</p></li>
+<li><p>Add a note to the incident with the Organization, ISP, Location, Vulnerabilities and Ports found by Shodan</p></li>
+</ul>
+</section>
 </section>
 <hr class="docutils" />
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
 <!--
-  List any Requirements 
+  List any Requirements
 -->
+<p>This app supports the IBM Security QRadar SOAR Platform and the IBM Security QRadar SOAR for IBM Cloud Pak for Security.</p>
+<section id="soar-platform">
+<h3>SOAR platform<a class="headerlink" href="#soar-platform" title="Link to this heading">¶</a></h3>
+<p>The SOAR platform supports two app deployment mechanisms, Edge Gateway (also known as App Host) and integration server.</p>
+<p>If deploying to a SOAR platform with an App Host, the requirements are:</p>
 <ul class="simple">
-<li><p>Resilient platform &gt;= <code class="docutils literal notranslate"><span class="pre">v35.0.0</span></code></p></li>
-<li><p>An Integration Server running <code class="docutils literal notranslate"><span class="pre">resilient_circuits&gt;=51.0.0</span></code></p>
-<ul>
-<li><p>To set up an Integration Server see: <a class="reference external" href="https://ibm.biz/res-int-server-guide">ibm.biz/res-int-server-guide</a></p></li>
-<li><p>If using API Keys, minimum required permissions are:</p>
-<ul>
-<li><p>Org Data: Read, Edit</p></li>
-<li><p>Function: Read</p></li>
+<li><p>SOAR platform &gt;= <code class="docutils literal notranslate"><span class="pre">51.0.10.0.21014</span></code>.</p></li>
+<li><p>The app is in a container-based format (available from the AppExchange as a <code class="docutils literal notranslate"><span class="pre">zip</span></code> file).</p></li>
 </ul>
+<p>If deploying to a SOAR platform with an integration server, the requirements are:</p>
+<ul>
+<li><p>SOAR platform &gt;= <code class="docutils literal notranslate"><span class="pre">51.0.10.0.21014</span></code>.</p></li>
+<li><p>The app is in the older integration format (available from the AppExchange as a <code class="docutils literal notranslate"><span class="pre">zip</span></code> file which contains a <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code> file).</p></li>
+<li><p>Integration server is running <code class="docutils literal notranslate"><span class="pre">resilient_circuits&gt;=51.0.0</span></code>.</p></li>
+<li><p>If using an API key account, make sure the account provides the following minimum permissions:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Permissions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Org Data</p></td>
+<td><p>Read</p></td>
+</tr>
+<tr class="row-odd"><td><p>Function</p></td>
+<td><p>Read</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </li>
 </ul>
-</li>
+<p>The following SOAR platform guides provide additional information:</p>
+<ul class="simple">
+<li><p><em>Edge Gateway Deployment Guide</em> or <em>App Host Deployment Guide</em>: provides installation, configuration, and troubleshooting information, including proxy server settings.</p></li>
+<li><p><em>Integration Server Guide</em>: provides installation, configuration, and troubleshooting information, including proxy server settings.</p></li>
+<li><p><em>System Administrator Guide</em>: provides the procedure to install, configure and deploy apps.</p></li>
+</ul>
+<p>The above guides are available on the IBM Documentation website at <a class="reference external" href="https://ibm.biz/soar-docs">ibm.biz/soar-docs</a>. On this web page, select your SOAR platform version. On the follow-on page, you can find the <em>Edge Gateway Deployment Guide</em>, <em>App Host Deployment Guide</em>, or <em>Integration Server Guide</em> by expanding <strong>Apps</strong> in the Table of Contents pane. The System Administrator Guide is available by expanding <strong>System Administrator</strong>.</p>
+</section>
+<section id="cloud-pak-for-security">
+<h3>Cloud Pak for Security<a class="headerlink" href="#cloud-pak-for-security" title="Link to this heading">¶</a></h3>
+<p>If you are deploying to IBM Cloud Pak for Security, the requirements are:</p>
+<ul class="simple">
+<li><p>IBM Cloud Pak for Security &gt;= <code class="docutils literal notranslate"><span class="pre">1.10.15</span></code>.</p></li>
+<li><p>Cloud Pak is configured with an Edge Gateway.</p></li>
+<li><p>The app is in a container-based format (available from the AppExchange as a <code class="docutils literal notranslate"><span class="pre">zip</span></code> file).</p></li>
+</ul>
+<p>The following Cloud Pak guides provide additional information:</p>
+<ul class="simple">
+<li><p><em>Edge Gateway Deployment Guide</em> or <em>App Host Deployment Guide</em>: provides installation, configuration, and troubleshooting information, including proxy server settings. From the Table of Contents, select Case Management and Orchestration &amp; Automation &gt; <strong>Orchestration and Automation Apps</strong>.</p></li>
+<li><p><em>System Administrator Guide</em>: provides information to install, configure, and deploy apps. From the IBM Cloud Pak for Security IBM Documentation table of contents, select Case Management and Orchestration &amp; Automation &gt; <strong>System administrator</strong>.</p></li>
+</ul>
+<p>These guides are available on the IBM Documentation website at <a class="reference external" href="https://ibm.biz/cp4s-docs">ibm.biz/cp4s-docs</a>. From this web page, select your IBM Cloud Pak for Security version. From the version-specific IBM Documentation page, select Case Management and Orchestration &amp; Automation.</p>
+</section>
+<section id="proxy-server">
+<h3>Proxy Server<a class="headerlink" href="#proxy-server" title="Link to this heading">¶</a></h3>
+<p>The app <strong>does</strong> support a proxy server through the <code class="docutils literal notranslate"><span class="pre">http_proxy</span></code> and <code class="docutils literal notranslate"><span class="pre">https_proxy</span></code> app.config settings.</p>
+</section>
+<section id="python-environment">
+<h3>Python Environment<a class="headerlink" href="#python-environment" title="Link to this heading">¶</a></h3>
+<p>Python 3.11 and 3.12 are officially supported. When deployed as an app, the app runs on Python 3.11.
+Additional package dependencies may exist for each of these packages:</p>
+<ul class="simple">
+<li><p>resilient-lib&gt;=51.0.0</p></li>
+<li><p>resilient_circuits&gt;=51.0.0</p></li>
+<li><p>shodan&gt;=1.31.0</p></li>
+</ul>
+<section id="prerequisites">
+<h4>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>A Shodan API key. Sign up at https://developer.shodan.io/billing/signup</p></li>
 </ul>
 </section>
-<hr class="docutils" />
-<section id="installation-app-host">
-<h2>Installation (App Host)<a class="headerlink" href="#installation-app-host" title="Link to this heading">¶</a></h2>
-<p>With App Host, all the run-time components are pre-built. Perform the following steps to install and configure:</p>
-<ul class="simple">
-<li><p>Download the <code class="docutils literal notranslate"><span class="pre">app-fn_shodan-x.x.x.zip</span></code>.</p></li>
-<li><p>In Resilient navigate to <strong>Adiminstrator Settings &gt; Apps</strong></p></li>
-<li><p>Click the Install button and select the downloaded <code class="docutils literal notranslate"><span class="pre">app-fn_shodan-x.x.x.zip</span></code>. This will install the associated customizations.</p></li>
-<li><p>Once installed, navigate to the app’s Configuration tab and edit the app.config file updating the <code class="docutils literal notranslate"><span class="pre">[resilient]</span></code> section as necessary and updating the <code class="docutils literal notranslate"><span class="pre">[fn_shodan]</span></code> section as necessary.</p></li>
-</ul>
+</section>
 </section>
 <hr class="docutils" />
-<section id="installation-integration-server">
-<h2>Installation (Integration Server)<a class="headerlink" href="#installation-integration-server" title="Link to this heading">¶</a></h2>
-<ul>
-<li><p>Download the <code class="docutils literal notranslate"><span class="pre">app-fn_shodan-x.x.x.zip</span></code>.</p></li>
-<li><p>Copy the <code class="docutils literal notranslate"><span class="pre">.zip</span></code> to your Integration Server and SSH into it.</p></li>
-<li><p><strong>Unzip</strong> the package:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ unzip app-fn_shodan-x.x.x.zip
-</pre></div>
-</div>
-</li>
-<li><p><strong>Install</strong> the package:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pip install fn_shodan-x.x.x.tar.gz
-</pre></div>
-</div>
-</li>
-<li><p>Import the <strong>configurations</strong> into your app.config file:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ resilient-circuits config -u -l fn-shodan
-</pre></div>
-</div>
-</li>
-<li><p>Import the fn_shodan <strong>customizations</strong> into the Resilient platform:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ resilient-circuits customize -y -l fn-shodan
-</pre></div>
-</div>
-</li>
-<li><p>Open the config file, scroll to the bottom and edit your fn_shodan configurations:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ nano ~/.resilient/app.config
-</pre></div>
-</div>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<section id="install">
+<h3>Install<a class="headerlink" href="#install" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>To install or uninstall an App or Integration on the <em>SOAR platform</em>, see the documentation at <a class="reference external" href="https://ibm.biz/soar-docs">ibm.biz/soar-docs</a>.</p></li>
+<li><p>To install or uninstall an App on <em>IBM Cloud Pak for Security</em>, see the documentation at <a class="reference external" href="https://ibm.biz/cp4s-docs">ibm.biz/cp4s-docs</a> and follow the instructions above to navigate to Orchestration and Automation.</p></li>
+</ul>
+</section>
+<section id="app-configuration">
+<h3>App Configuration<a class="headerlink" href="#app-configuration" title="Link to this heading">¶</a></h3>
+<p>The following table provides the settings you need to configure the app. These settings are made in the app.config file. See the documentation discussed in the Requirements section for the procedure.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -529,7 +607,7 @@
 <tbody>
 <tr class="row-even"><td><p><strong>shodan_apikey</strong></p></td>
 <td class="text-center"><p>Yes</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xxxxxxxxxxxxxxxxxx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;your-api-key&gt;</span></code></p></td>
 <td><p>Your Shodan API Key</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>http_proxy</strong></p></td>
@@ -545,105 +623,613 @@
 </tbody>
 </table>
 </div>
-</li>
-<li><p><strong>Save</strong> and <strong>Close</strong> the app.config file.</p></li>
-<li><p>[Optional]: Run selftest to test the Integration you configured:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ resilient-circuits selftest -l fn-shodan
-</pre></div>
-</div>
-</li>
-<li><p><strong>Run</strong> resilient-circuits or restart the Service on Windows/Linux:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ resilient-circuits run
-</pre></div>
-</div>
-</li>
-</ul>
+</section>
 </section>
 <hr class="docutils" />
-<section id="uninstall">
-<h2>Uninstall<a class="headerlink" href="#uninstall" title="Link to this heading">¶</a></h2>
-<ul>
-<li><p>SSH into your Integration Server.</p></li>
-<li><p><strong>Uninstall</strong> the package:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pip uninstall fn-shodan
-</pre></div>
-</div>
-</li>
-<li><p>Open the config file, scroll to the [fn_shodan] section and remove the section or prefix <code class="docutils literal notranslate"><span class="pre">#</span></code> to comment out the section.</p></li>
-<li><p><strong>Save</strong> and <strong>Close</strong> the app.config file.</p></li>
-</ul>
-</section>
-<hr class="docutils" />
-<section id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
-<p>There are several ways to verify the successful operation of a function.</p>
-<section id="resilient-action-status">
-<h3>Resilient Action Status<a class="headerlink" href="#resilient-action-status" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>When viewing an incident, use the Actions menu to view <strong>Action Status</strong>.</p></li>
-<li><p>By default, pending and errors are displayed.</p></li>
-<li><p>Modify the filter for actions to also show Completed actions.</p></li>
-<li><p>Clicking on an action displays additional information on the progress made or what error occurred.</p></li>
-</ul>
-</section>
-<section id="resilient-scripting-log">
-<h3>Resilient Scripting Log<a class="headerlink" href="#resilient-scripting-log" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>A separate log file is available to review scripting errors.</p></li>
-<li><p>This is useful when issues occur in the pre-processing or post-processing scripts.</p></li>
-<li><p>The default location for this log file is: <code class="docutils literal notranslate"><span class="pre">/var/log/resilient-scripting/resilient-scripting.log</span></code>.</p></li>
-</ul>
-</section>
-<section id="resilient-logs">
-<h3>Resilient Logs<a class="headerlink" href="#resilient-logs" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>By default, Resilient logs are retained at <code class="docutils literal notranslate"><span class="pre">/usr/share/co3/logs</span></code>.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">client.log</span></code> may contain additional information regarding the execution of functions.</p></li>
-</ul>
-</section>
-<section id="resilient-circuits">
-<h3>Resilient-Circuits<a class="headerlink" href="#resilient-circuits" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>The log is controlled in the <code class="docutils literal notranslate"><span class="pre">.resilient/app.config</span></code> file under the section [resilient] and the property <code class="docutils literal notranslate"><span class="pre">logdir</span></code>.</p></li>
-<li><p>The default file name is <code class="docutils literal notranslate"><span class="pre">app.log</span></code>.</p></li>
-<li><p>Each function will create progress information.</p></li>
-<li><p>Failures will show up as errors and may contain python trace statements.</p></li>
-</ul>
-<hr class="docutils" />
-<!--
-  If necessary, use this section to describe how to configure your security application to work with the integration.
-  Delete this section if the user does not need to perform any configuration procedures on your product.
-
-## Configure <Product_Name>
-
-* Step One
-* Step Two
-* Step Three
-
----
--->
-</section>
-</section>
-<section id="support">
-<h2>Support<a class="headerlink" href="#support" title="Link to this heading">¶</a></h2>
+<section id="function-shodan-lookup">
+<h2>Function - Shodan Lookup<a class="headerlink" href="#function-shodan-lookup" title="Link to this heading">¶</a></h2>
+<p>Function to look up an IP Address in Shodan</p>
+<p><img alt="screenshot: fn-shodan-lookup " src="../_images/fn-shodan-lookup.png" /></p>
+<details><summary>Inputs:</summary>
+<p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Version</p></th>
-<th class="head"><p>Author</p></th>
-<th class="head"><p>Support URL</p></th>
+<th class="head text-center"><p>Type</p></th>
+<th class="head text-center"><p>Required</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Tooltip</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>fn_shodan</p></td>
-<td><p>2.0.0</p></td>
-<td><p>Resilient Labs</p></td>
-<td><p>https://ibm.biz/resilientcommunity</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shodan_lookuphost</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td class="text-center"><p>Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code></p></td>
+<td><p>The IP Address to lookup in Shodan</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</p>
+</details>
+<details><summary>Outputs:</summary>
+<p>
+<blockquote>
+<div><p><strong>NOTE:</strong> This example might be in JSON format, but <code class="docutils literal notranslate"><span class="pre">results</span></code> is a Python Dictionary on the SOAR platform.</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+  <span class="s2">"reason"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+  <span class="s2">"content"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mountain View"</span><span class="p">,</span>
+    <span class="s2">"region_code"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">,</span>
+    <span class="s2">"os"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+    <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="s2">"pqc"</span><span class="p">,</span>
+      <span class="s2">"http3"</span>
+    <span class="p">],</span>
+    <span class="s2">"ip"</span><span class="p">:</span> <span class="mi">134744072</span><span class="p">,</span>
+    <span class="s2">"isp"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+    <span class="s2">"area_code"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+    <span class="s2">"longitude"</span><span class="p">:</span> <span class="o">-</span><span class="mf">122.11746</span><span class="p">,</span>
+    <span class="s2">"last_update"</span><span class="p">:</span> <span class="s2">"2026-12-21T08:11:35.580022"</span><span class="p">,</span>
+    <span class="s2">"ports"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="mi">443</span><span class="p">,</span>
+      <span class="mi">53</span>
+    <span class="p">],</span>
+    <span class="s2">"latitude"</span><span class="p">:</span> <span class="mf">38.00881</span><span class="p">,</span>
+    <span class="s2">"hostnames"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="s2">"dwh.us1.dev.ridewithvia.com"</span><span class="p">,</span>
+      <span class="s2">"dns.google"</span>
+    <span class="p">],</span>
+    <span class="s2">"country_code"</span><span class="p">:</span> <span class="s2">"US"</span><span class="p">,</span>
+    <span class="s2">"country_name"</span><span class="p">:</span> <span class="s2">"United States"</span><span class="p">,</span>
+    <span class="s2">"domains"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="s2">"ridewithvia.com"</span><span class="p">,</span>
+      <span class="s2">"dns.google"</span>
+    <span class="p">],</span>
+    <span class="s2">"org"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+    <span class="s2">"data"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span>
+        <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Recursion: enabled"</span><span class="p">,</span>
+        <span class="s2">"hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">553166942</span><span class="p">,</span>
+        <span class="s2">"opts"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"timestamp"</span><span class="p">:</span> <span class="s2">"2026-12-19T23:26:39.098010"</span><span class="p">,</span>
+        <span class="s2">"isp"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"tcp"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"fp"</span><span class="p">:</span> <span class="s2">"t1_128_65535_8_MSTNW_df,id0"</span><span class="p">,</span>
+          <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"_shodan"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"na"</span><span class="p">,</span>
+          <span class="s2">"module"</span><span class="p">:</span> <span class="s2">"dns-tcp"</span><span class="p">,</span>
+          <span class="s2">"ptr"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+          <span class="s2">"options"</span><span class="p">:</span> <span class="p">{},</span>
+          <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"ea6c21f2-22f5-4698-abcc-a7e230f04840"</span><span class="p">,</span>
+          <span class="s2">"crawler"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"port"</span><span class="p">:</span> <span class="mi">53</span><span class="p">,</span>
+        <span class="s2">"hostnames"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span>
+        <span class="p">],</span>
+        <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"DSL"</span><span class="p">,</span>
+        <span class="s2">"location"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mountain View"</span><span class="p">,</span>
+          <span class="s2">"region_code"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">,</span>
+          <span class="s2">"area_code"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"longitude"</span><span class="p">:</span> <span class="o">-</span><span class="mf">122.11746</span><span class="p">,</span>
+          <span class="s2">"country_name"</span><span class="p">:</span> <span class="s2">"United States"</span><span class="p">,</span>
+          <span class="s2">"country_code"</span><span class="p">:</span> <span class="s2">"US"</span><span class="p">,</span>
+          <span class="s2">"latitude"</span><span class="p">:</span> <span class="mf">38.00881</span>
+        <span class="p">},</span>
+        <span class="s2">"dns"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"resolver_hostname"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"recursive"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+          <span class="s2">"resolver_id"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"software"</span><span class="p">:</span> <span class="n">null</span>
+        <span class="p">},</span>
+        <span class="s2">"ip"</span><span class="p">:</span> <span class="mi">134744072</span><span class="p">,</span>
+        <span class="s2">"domains"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span>
+        <span class="p">],</span>
+        <span class="s2">"org"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"os"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+        <span class="s2">"asn"</span><span class="p">:</span> <span class="s2">"AS15169"</span><span class="p">,</span>
+        <span class="s2">"transport"</span><span class="p">:</span> <span class="s2">"tcp"</span><span class="p">,</span>
+        <span class="s2">"ip_str"</span><span class="p">:</span> <span class="s2">"8.8.8.8"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="s2">"udp"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"fp"</span><span class="p">:</span> <span class="s2">"u1_128_tos80"</span><span class="p">,</span>
+          <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">553166942</span><span class="p">,</span>
+        <span class="s2">"opts"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">"34ef81820001000000000000026964067365727665720000100003"</span>
+        <span class="p">},</span>
+        <span class="s2">"timestamp"</span><span class="p">:</span> <span class="s2">"2026-12-21T08:11:35.580022"</span><span class="p">,</span>
+        <span class="s2">"isp"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"uptime"</span><span class="p">:</span> <span class="mi">12597</span><span class="p">,</span>
+        <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Recursion: enabled"</span><span class="p">,</span>
+        <span class="s2">"asn"</span><span class="p">:</span> <span class="s2">"AS15169"</span><span class="p">,</span>
+        <span class="s2">"port"</span><span class="p">:</span> <span class="mi">53</span><span class="p">,</span>
+        <span class="s2">"hostnames"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span>
+        <span class="p">],</span>
+        <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"DSL"</span><span class="p">,</span>
+        <span class="s2">"location"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mountain View"</span><span class="p">,</span>
+          <span class="s2">"region_code"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">,</span>
+          <span class="s2">"area_code"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"longitude"</span><span class="p">:</span> <span class="o">-</span><span class="mf">122.11746</span><span class="p">,</span>
+          <span class="s2">"country_name"</span><span class="p">:</span> <span class="s2">"United States"</span><span class="p">,</span>
+          <span class="s2">"country_code"</span><span class="p">:</span> <span class="s2">"US"</span><span class="p">,</span>
+          <span class="s2">"latitude"</span><span class="p">:</span> <span class="mf">38.00881</span>
+        <span class="p">},</span>
+        <span class="s2">"dns"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"resolver_hostname"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"recursive"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+          <span class="s2">"resolver_id"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"software"</span><span class="p">:</span> <span class="n">null</span>
+        <span class="p">},</span>
+        <span class="s2">"ip"</span><span class="p">:</span> <span class="mi">134744072</span><span class="p">,</span>
+        <span class="s2">"domains"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span>
+        <span class="p">],</span>
+        <span class="s2">"org"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"os"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+        <span class="s2">"_shodan"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"na"</span><span class="p">,</span>
+          <span class="s2">"module"</span><span class="p">:</span> <span class="s2">"dns-udp"</span><span class="p">,</span>
+          <span class="s2">"ptr"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+          <span class="s2">"options"</span><span class="p">:</span> <span class="p">{},</span>
+          <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"2fc62a26-1c04-4325-87a9-6566cec467f5"</span><span class="p">,</span>
+          <span class="s2">"crawler"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"transport"</span><span class="p">:</span> <span class="s2">"udp"</span><span class="p">,</span>
+        <span class="s2">"ip_str"</span><span class="p">:</span> <span class="s2">"8.8.8.8"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"HTTP/1.1 200 OK</span><span class="se">\r\n</span><span class="s2">Content-Security-Policy: object-src 'none';base-uri 'self';script-src 'nonce-dkhO1zwjq1JXFN7v8m1jdA' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/honest_dns/1_0;frame-ancestors 'none'</span><span class="se">\r\n</span><span class="s2">Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</span><span class="se">\r\n</span><span class="s2">X-Content-Type-Options: nosniff</span><span class="se">\r\n</span><span class="s2">Content-Security-Policy-Report-Only: script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/scaffolding/ntdsgswbsc:55:0</span><span class="se">\r\n</span><span class="s2">Cross-Origin-Opener-Policy-Report-Only: same-origin; report-to=ntdsgswbsc:55:0</span><span class="se">\r\n</span><span class="s2">Report-To: {</span><span class="se">\"</span><span class="s2">group</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">ntdsgswbsc:55:0</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">max_age</span><span class="se">\"</span><span class="s2">:2592000,</span><span class="se">\"</span><span class="s2">endpoints</span><span class="se">\"</span><span class="s2">:[{</span><span class="se">\"</span><span class="s2">url</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">https://csp.withgoogle.com/csp/report-to/scaffolding/ntdsgswbsc:55:0</span><span class="se">\"</span><span class="s2">}],}</span><span class="se">\r\n</span><span class="s2">Server: scaffolding on HTTPServer2</span><span class="se">\r\n</span><span class="s2">X-XSS-Protection: 0</span><span class="se">\r\n</span><span class="s2">X-Frame-Options: SAMEORIGIN</span><span class="se">\r\n</span><span class="s2">Date: Mon, 21 Dec 2026 07:24:50 GMT</span><span class="se">\r\n</span><span class="s2">Expires: Mon, 21 Dec 2026 07:29:50 GMT</span><span class="se">\r\n</span><span class="s2">Cache-Control: public, max-age=300</span><span class="se">\r\n</span><span class="s2">Content-Type: text/html; charset=UTF-8</span><span class="se">\r\n</span><span class="s2">Age: 133</span><span class="se">\r\n</span><span class="s2">Alt-Svc: h3=</span><span class="se">\"</span><span class="s2">:443</span><span class="se">\"</span><span class="s2">; ma=2592000,h3-29=</span><span class="se">\"</span><span class="s2">:443</span><span class="se">\"</span><span class="s2">; ma=2592000</span><span class="se">\r\n</span><span class="s2">Accept-Ranges: none</span><span class="se">\r\n</span><span class="s2">Vary: Accept-Encoding</span><span class="se">\r\n</span><span class="s2">Transfer-Encoding: chunked</span><span class="se">\r\n\r\n</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"http"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"redirects"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+              <span class="s2">"host"</span><span class="p">:</span> <span class="s2">"dwh.us1.dev.ridewithvia.com"</span><span class="p">,</span>
+              <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"HTTP/1.1 302 Found</span><span class="se">\r\n</span><span class="s2">X-Content-Type-Options: nosniff</span><span class="se">\r\n</span><span class="s2">Access-Control-Allow-Origin: *</span><span class="se">\r\n</span><span class="s2">Location: https://dns.google/</span><span class="se">\r\n</span><span class="s2">Date: Mon, 21 Dec 2026 07:26:49 GMT</span><span class="se">\r\n</span><span class="s2">Content-Type: text/html; charset=UTF-8</span><span class="se">\r\n</span><span class="s2">Server: HTTP server (unknown)</span><span class="se">\r\n</span><span class="s2">Content-Length: 216</span><span class="se">\r\n</span><span class="s2">X-XSS-Protection: 0</span><span class="se">\r\n</span><span class="s2">X-Frame-Options: SAMEORIGIN</span><span class="se">\r\n</span><span class="s2">Alt-Svc: h3=</span><span class="se">\"</span><span class="s2">:443</span><span class="se">\"</span><span class="s2">; ma=2592000,h3-29=</span><span class="se">\"</span><span class="s2">:443</span><span class="se">\"</span><span class="s2">; ma=2592000</span><span class="se">\r\n\r\n</span><span class="s2">"</span><span class="p">,</span>
+              <span class="s2">"location"</span><span class="p">:</span> <span class="s2">"/"</span>
+            <span class="p">}</span>
+          <span class="p">],</span>
+          <span class="s2">"title_hash"</span><span class="p">:</span> <span class="mi">481067853</span><span class="p">,</span>
+          <span class="s2">"favicon"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"hash"</span><span class="p">:</span> <span class="mi">56641965</span><span class="p">,</span>
+            <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAABa1BMVEUAAAA0p100qFM0qFY1pW81</span><span class="se">\n</span><span class="s2">pmg1p141p2M2pHw2pH02pXU3oYs3ook4n5k4oY85np86m6s6m6w7mLo7mLs7mbY7mbc7p1M8lcQ8</span><span class="se">\n</span><span class="s2">lsM+ks4+ks8+oYo/j9g/j9k/kNg/p1NAiudAi+VAjOFAjeBBh+9BiO1BietChfRChvJEhfRIhvNI</span><span class="se">\n</span><span class="s2">pVJJonNKhPJMhPJMpVJRkcdTh/BXo1FZie5ag+xeie1fhORmlZ5on1Bsnk90juV4m05+jOCAmE2D</span><span class="se">\n</span><span class="s2">gMuMkdmNk0yQkkuQlNeWltSXj0qliEiubLqvgka0f0W1lbm4m7e7mrS9eUPBdkLHcEDOm5vSZj3S</span><span class="se">\n</span><span class="s2">oJXTZD3UoJLZXTvdWTrgonzhUzjkTjflp3LmSjfoRjboRzbqQzXqRDXqRTXqRjXqRzXsYDHtYjHt</span><span class="se">\n</span><span class="s2">YzHtqlruqlfveSzveizweyzwr0/yjSbyjib1nSD1nh/1nx/3tSz4rBf4rRb4tyb6uQn6uQr6uhn7</span><span class="se">\n</span><span class="s2">ugj7vAU/At79AAAAAXRSTlMAQObYZgAAArlJREFUeNrt2PVz1EAYxvFlcSnFXQoUXgoUdyvu7ra4</span><span class="se">\n</span><span class="s2">Fy22fz53NJ27Xmx38z7vwpHnl860yXw/c9PJJVGqXuXp9KLGBRG6bHHrWIJ2XeQ8iKB1VIH2Xuw+</span><span class="se">\n</span><span class="s2">ryCkr7dH7vcSRe3PWE9cgqD+xJVETIKgvp5PxCQI68/eyAUI60/uI+IRhPX1MmICBPbnEjEJnC52</span><span class="se">\n</span><span class="s2">qd9O7+cCuF9p2/8wZS3hAUXHLiZiEnh+zSR/7CE4oPD4SRvYAP7fss1L8AoCA0pOWUjEJQi5y9DL</span><span class="se">\n</span><span class="s2">B+MC1F4CA8pOIj5A4G1elwNUDfjfAaoGhAGUJAB8Ja4BQX3JL0PO/l8K0P59QQBv31tAJAPQYn2v</span><span class="se">\n</span><span class="s2">5yIC9D2eDImkAe0EIlTf4fXEPiJkvxSwZTe2XyZIXgUC+yWCefh+oWDmoEBfHXd5FQjsK3V5Ww5g</span><span class="se">\n</span><span class="s2">qUxfqdtHMvtzhPJKmYfnVqf70/qF+qa5Gwc6+xPWyfRNsgenOwBLZP4BTGtXdrb3ewYkLgFm3O4e</span><span class="se">\n</span><span class="s2">a/XTrwIRAtOxx5c2j12CVxHhBSa9W4dGAQuI8AKTtUdnFzX6s7YSXmBydm2/nrqG8ACTu3unjhLB</span><span class="se">\n</span><span class="s2">BaZoRHBBYd+caT/08CYAoDCfPvz1navnh3ZwCnzqf2Yb+/Kq6djFAfDNJ4LRfXt//+bFE3uqCAL6</span><span class="se">\n</span><span class="s2">4whjjusXTh4cYASUnWaz9lOunyOwcn0swOlUIEDJASp8ANkCwQ+gOwCV+pmCbgCoGiAIqNiPDrA1</span><span class="se">\n</span><span class="s2">IDLAdinACPb/bQDPHRnz/ZgggKkffEdmsQAj1g8EWD6ACngutJx9/ydTa4UA2QTL3S9+O+JThwBa</span><span class="se">\n</span><span class="s2">isbPr5i+gyDZR1DfGTAM6jsL3sQGPEf1XQVPfqD6roIRWN9R8AnXdxMM4/JugrfIvovgBbTvIHj6</span><span class="se">\n</span><span class="s2">HZl3EYxg++WEz+B8KeEDPF8ieIfPFxteStSLDM9+ydTzEapelf0GmFdLbOXMqToAAAAASUVORK5C</span><span class="se">\n</span><span class="s2">YII=</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"location"</span><span class="p">:</span> <span class="s2">"https://dns.google:443/static/93dd5954/favicon.png"</span>
+          <span class="p">},</span>
+          <span class="s2">"html_hash"</span><span class="p">:</span> <span class="mi">1055640532</span><span class="p">,</span>
+          <span class="s2">"securitytxt"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Google Public DNS"</span><span class="p">,</span>
+          <span class="s2">"sitemap_hash"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"headers_hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">2100472678</span><span class="p">,</span>
+          <span class="s2">"html"</span><span class="p">:</span> <span class="s2">"&lt;!DOCTYPE html&gt;</span><span class="se">\n</span><span class="s2">&lt;html lang=</span><span class="se">\"</span><span class="s2">en</span><span class="se">\"</span><span class="s2">&gt; &lt;head&gt; &lt;title&gt;Google Public DNS&lt;/title&gt;  &lt;meta charset=</span><span class="se">\"</span><span class="s2">UTF-8</span><span class="se">\"</span><span class="s2">&gt; &lt;link href=</span><span class="se">\"</span><span class="s2">/static/93dd5954/favicon.png</span><span class="se">\"</span><span class="s2"> rel=</span><span class="se">\"</span><span class="s2">shortcut icon</span><span class="se">\"</span><span class="s2"> type=</span><span class="se">\"</span><span class="s2">image/png</span><span class="se">\"</span><span class="s2">&gt; &lt;link href=</span><span class="se">\"</span><span class="s2">/static/e6eca759/matter.min.css</span><span class="se">\"</span><span class="s2"> rel=</span><span class="se">\"</span><span class="s2">stylesheet</span><span class="se">\"</span><span class="s2">&gt; &lt;link href=</span><span class="se">\"</span><span class="s2">/static/b8536c37/shared.css</span><span class="se">\"</span><span class="s2"> rel=</span><span class="se">\"</span><span class="s2">stylesheet</span><span class="se">\"</span><span class="s2">&gt; &lt;meta name=</span><span class="se">\"</span><span class="s2">viewport</span><span class="se">\"</span><span class="s2"> content=</span><span class="se">\"</span><span class="s2">width=device-width, initial-scale=1</span><span class="se">\"</span><span class="s2">&gt;  &lt;link href=</span><span class="se">\"</span><span class="s2">/static/d05cd6ba/root.css</span><span class="se">\"</span><span class="s2"> rel=</span><span class="se">\"</span><span class="s2">stylesheet</span><span class="se">\"</span><span class="s2">&gt; &lt;/head&gt; &lt;body&gt; &lt;span class=</span><span class="se">\"</span><span class="s2">filler top</span><span class="se">\"</span><span class="s2">&gt;&lt;/span&gt;   &lt;div class=</span><span class="se">\"</span><span class="s2">logo</span><span class="se">\"</span><span class="s2"> title=</span><span class="se">\"</span><span class="s2">Google Public DNS</span><span class="se">\"</span><span class="s2">&gt; &lt;div class=</span><span class="se">\"</span><span class="s2">logo-text</span><span class="se">\"</span><span class="s2">&gt;&lt;span&gt;Public DNS&lt;/span&gt;&lt;/div&gt; &lt;/div&gt;  &lt;form action=</span><span class="se">\"</span><span class="s2">/query</span><span class="se">\"</span><span class="s2"> method=</span><span class="se">\"</span><span class="s2">GET</span><span class="se">\"</span><span class="s2">&gt;  &lt;div class=</span><span class="se">\"</span><span class="s2">row</span><span class="se">\"</span><span class="s2">&gt; &lt;label class=</span><span class="se">\"</span><span class="s2">matter-textfield-outlined</span><span class="se">\"</span><span class="s2">&gt; &lt;input name=</span><span class="se">\"</span><span class="s2">name</span><span class="se">\"</span><span class="s2"> placeholder=</span><span class="se">\"</span><span class="s2">&amp;nbsp;</span><span class="se">\"</span><span class="s2"> type=</span><span class="se">\"</span><span class="s2">text</span><span class="se">\"</span><span class="s2">&gt; &lt;span&gt;DNS Name&lt;/span&gt; &lt;p class=</span><span class="se">\"</span><span class="s2">help</span><span class="se">\"</span><span class="s2">&gt; Enter a domain (like example.com) or IP address (like 8.8.8.8 or 2001:4860:4860::8844) here. &lt;/p&gt; &lt;/label&gt; &lt;button class=</span><span class="se">\"</span><span class="s2">matter-button-contained matter-primary</span><span class="se">\"</span><span class="s2"> type=</span><span class="se">\"</span><span class="s2">submit</span><span class="se">\"</span><span class="s2">&gt;Resolve&lt;/button&gt; &lt;/div&gt; &lt;/form&gt;  &lt;span class=</span><span class="se">\"</span><span class="s2">filler bottom</span><span class="se">\"</span><span class="s2">&gt;&lt;/span&gt; &lt;footer class=</span><span class="se">\"</span><span class="s2">row</span><span class="se">\"</span><span class="s2">&gt; &lt;a href=</span><span class="se">\"</span><span class="s2">https://developers.google.com/speed/public-dns</span><span class="se">\"</span><span class="s2">&gt;Help&lt;/a&gt; &lt;a href=</span><span class="se">\"</span><span class="s2">/cache</span><span class="se">\"</span><span class="s2">&gt;Cache Flush&lt;/a&gt; &lt;span class=</span><span class="se">\"</span><span class="s2">filler</span><span class="se">\"</span><span class="s2">&gt;&lt;/span&gt; &lt;a href=</span><span class="se">\"</span><span class="s2">https://developers.google.com/speed/public-dns/docs/using</span><span class="se">\"</span><span class="s2">&gt; Get Started with Google Public DNS &lt;/a&gt; &lt;/footer&gt;   &lt;script nonce=</span><span class="se">\"</span><span class="s2">dkhO1zwjq1JXFN7v8m1jdA</span><span class="se">\"</span><span class="s2">&gt;document.forms[0].name.focus();&lt;/script&gt; &lt;/body&gt; &lt;/html&gt;"</span><span class="p">,</span>
+          <span class="s2">"location"</span><span class="p">:</span> <span class="s2">"/"</span><span class="p">,</span>
+          <span class="s2">"server_hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">650751690</span><span class="p">,</span>
+          <span class="s2">"status"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+          <span class="s2">"robots_hash"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"components"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"HTTP/3"</span><span class="p">:</span> <span class="p">{</span>
+              <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">"Miscellaneous"</span>
+              <span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"HSTS"</span><span class="p">:</span> <span class="p">{</span>
+              <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">"Security"</span>
+              <span class="p">]</span>
+            <span class="p">}</span>
+          <span class="p">},</span>
+          <span class="s2">"robots"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"dom_hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">476789325</span><span class="p">,</span>
+          <span class="s2">"components_hash"</span><span class="p">:</span> <span class="mi">1354441589</span><span class="p">,</span>
+          <span class="s2">"host"</span><span class="p">:</span> <span class="s2">"dns.google"</span><span class="p">,</span>
+          <span class="s2">"securitytxt_hash"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"server"</span><span class="p">:</span> <span class="s2">"scaffolding on HTTPServer2"</span><span class="p">,</span>
+          <span class="s2">"headers"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"cross-origin-opener-policy-report-only"</span><span class="p">:</span> <span class="s2">"same-origin; report-to=ntdsgswbsc:55:0"</span><span class="p">,</span>
+            <span class="s2">"x-xss-protection"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+            <span class="s2">"content-security-policy"</span><span class="p">:</span> <span class="s2">"object-src 'none';base-uri 'self';script-src 'nonce-dkhO1zwjq1JXFN7v8m1jdA' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/honest_dns/1_0;frame-ancestors 'none'"</span><span class="p">,</span>
+            <span class="s2">"x-content-type-options"</span><span class="p">:</span> <span class="s2">"nosniff"</span><span class="p">,</span>
+            <span class="s2">"transfer-encoding"</span><span class="p">:</span> <span class="s2">"chunked"</span><span class="p">,</span>
+            <span class="s2">"age"</span><span class="p">:</span> <span class="s2">"133"</span><span class="p">,</span>
+            <span class="s2">"strict-transport-security"</span><span class="p">:</span> <span class="s2">"max-age=31536000; includeSubDomains; preload"</span><span class="p">,</span>
+            <span class="s2">"vary"</span><span class="p">:</span> <span class="s2">"Accept-Encoding"</span><span class="p">,</span>
+            <span class="s2">"expires"</span><span class="p">:</span> <span class="s2">"Mon, 21 Dec 2026 07:29:50 GMT"</span><span class="p">,</span>
+            <span class="s2">"server"</span><span class="p">:</span> <span class="s2">"scaffolding on HTTPServer2"</span><span class="p">,</span>
+            <span class="s2">"content-security-policy-report-only"</span><span class="p">:</span> <span class="s2">"script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/scaffolding/ntdsgswbsc:55:0"</span><span class="p">,</span>
+            <span class="s2">"report-to"</span><span class="p">:</span> <span class="s2">"{</span><span class="se">\"</span><span class="s2">group</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">ntdsgswbsc:55:0</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">max_age</span><span class="se">\"</span><span class="s2">:2592000,</span><span class="se">\"</span><span class="s2">endpoints</span><span class="se">\"</span><span class="s2">:[{</span><span class="se">\"</span><span class="s2">url</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">https://csp.withgoogle.com/csp/report-to/scaffolding/ntdsgswbsc:55:0</span><span class="se">\"</span><span class="s2">}],}"</span><span class="p">,</span>
+            <span class="s2">"cache-control"</span><span class="p">:</span> <span class="s2">"public, max-age=300"</span><span class="p">,</span>
+            <span class="s2">"date"</span><span class="p">:</span> <span class="s2">"Mon, 21 Dec 2026 07:24:50 GMT"</span><span class="p">,</span>
+            <span class="s2">"x-frame-options"</span><span class="p">:</span> <span class="s2">"SAMEORIGIN"</span><span class="p">,</span>
+            <span class="s2">"alt-svc"</span><span class="p">:</span> <span class="s2">"h3=</span><span class="se">\"</span><span class="s2">:443</span><span class="se">\"</span><span class="s2">; ma=2592000,h3-29=</span><span class="se">\"</span><span class="s2">:443</span><span class="se">\"</span><span class="s2">; ma=2592000"</span><span class="p">,</span>
+            <span class="s2">"content-type"</span><span class="p">:</span> <span class="s2">"text/html; charset=UTF-8"</span><span class="p">,</span>
+            <span class="s2">"accept-ranges"</span><span class="p">:</span> <span class="s2">"none"</span>
+          <span class="p">},</span>
+          <span class="s2">"http3"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"port"</span><span class="p">:</span> <span class="mi">443</span><span class="p">,</span>
+            <span class="s2">"supported"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+            <span class="s2">"alt_svc"</span><span class="p">:</span> <span class="p">[</span>
+              <span class="s2">"h3"</span><span class="p">,</span>
+              <span class="s2">"h3-29"</span>
+            <span class="p">],</span>
+            <span class="s2">"versions"</span><span class="p">:</span> <span class="p">[</span>
+              <span class="s2">"1"</span><span class="p">,</span>
+              <span class="s2">"draft-29"</span>
+            <span class="p">]</span>
+          <span class="p">},</span>
+          <span class="s2">"sitemap"</span><span class="p">:</span> <span class="n">null</span>
+        <span class="p">},</span>
+        <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"http3"</span><span class="p">,</span>
+          <span class="s2">"pqc"</span>
+        <span class="p">],</span>
+        <span class="s2">"opts"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"timestamp"</span><span class="p">:</span> <span class="s2">"2026-12-21T07:27:03.513367"</span><span class="p">,</span>
+        <span class="s2">"org"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"isp"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"tcp"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"fp"</span><span class="p">:</span> <span class="s2">"t1_128_65535_8_MSTNW_df,id0"</span><span class="p">,</span>
+          <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
+          <span class="s2">"mptcp"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"supported"</span><span class="p">:</span> <span class="n">false</span>
+          <span class="p">}</span>
+        <span class="p">},</span>
+        <span class="s2">"_shodan"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"na"</span><span class="p">,</span>
+          <span class="s2">"module"</span><span class="p">:</span> <span class="s2">"https"</span><span class="p">,</span>
+          <span class="s2">"ptr"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+          <span class="s2">"options"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"hostname"</span><span class="p">:</span> <span class="s2">"dwh.us1.dev.ridewithvia.com"</span>
+          <span class="p">},</span>
+          <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"03275586-17d6-4997-aa84-bd567cecb84b"</span><span class="p">,</span>
+          <span class="s2">"crawler"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"port"</span><span class="p">:</span> <span class="mi">443</span><span class="p">,</span>
+        <span class="s2">"ssl"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"chain_sha256"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"***5e72e4e6af0316fb79faa7b19ce3b33df046832c30705456b6bedec7dce06809***"</span><span class="p">,</span>
+            <span class="s2">"***"</span><span class="p">,</span>
+            <span class="s2">"***"</span>
+          <span class="p">],</span>
+          <span class="s2">"jarm"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
+          <span class="s2">"tlsext"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+              <span class="s2">"id"</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"key_share"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="s2">"***"</span><span class="p">:</span> <span class="mi">43</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"supported_versions"</span>
+            <span class="p">}</span>
+          <span class="p">],</span>
+          <span class="s2">"chain"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"-----BEGIN CERTIFICATE-----</span><span class="se">\n</span><span class="s2">MIIFnTCCBIWgAwIBAgIRAOUZ77WKhrB/EHSFo9p5JtwwDQYJKoZIhvcNAQELBQAw</span><span class="se">\n</span><span class="s2">OzELMAkGA1UEBhMCVVMxHjAcBgNVBAoTFUdvb2dsZSBUcnVzdCBTZXJ2aWNlczEM</span><span class="se">\n</span><span class="s2">MAoGA1UEAxMDV1IyMB4XDTI2MTEzMDA4MzcwN1oXDTI3MDIyMjA4MzcwNlowFTET</span><span class="se">\n</span><span class="s2">MBEGA1UEAxMKZG5zLmdvb2dsZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoC</span><span class="se">\n</span><span class="s2">ggEBAJVknZHcksC5jqawC/1EKDcmCo33r29GKuUAkSacRL7vqJ6sRJDy4+ubBfAP</span><span class="se">\n</span><span class="s2">yRWiAUlIQNzE5ABez2v2qUYFX8/HI6B7HZFJEpaUDvs6+//cXtypvKdISOltHly1</span><span class="se">\n</span><span class="s2">LmdUKrvq5GDPGX9rL3I9TgLLtx+9ipyUQEDYSA8luukhgjnrK0vfgQiyxwmlNzzW</span><span class="se">\n</span><span class="s2">/bGvWz3vaGdhG8WocpxZr+/gI7YyHxvjiyoX/7X+Z7YjEhLMOw5+Z6ZbiEXg6EYM</span><span class="se">\n</span><span class="s2">/bHV27pi5PkHl/No7cqciCchGlxfqCUc7TZ/AEE/mk/7md8Fnsfa6bABqqp5jP8J</span><span class="se">\n</span><span class="s2">ddPL2UbGBeS/rvCNEY2Me82mdR8CAwEAAaOCAsAwggK8MA4GA1UdDwEB/wQEAwIF</span><span class="se">\n</span><span class="s2">oDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBR+</span><span class="se">\n</span><span class="s2">yMcV2YF14xCk4x6uirs87hKo7jAfBgNVHSMEGDAWgBTeGx7teRXUPjckwyG77DQ5</span><span class="se">\n</span><span class="s2">bUKyMDA1BggrBgEFBQcBAQQpMCcwJQYIKwYBBQUHMAKGGWh0dHA6Ly9pLnBraS5n</span><span class="se">\n</span><span class="s2">b29nL3dyMi5jcnQwgbIGA1UdEQSBqjCBp4IKZG5zLmdvb2dsZYIOZG5zLmdvb2ds</span><span class="se">\n</span><span class="s2">ZS5jb22CECouZG5zLmdvb2dsZS5jb22CCzg4ODguZ29vZ2xlghBkbnM2NC5kbnMu</span><span class="se">\n</span><span class="s2">Z29vZ2xlhwQICAgIhwQICAQEhwQICAg1hxAgAUhgSGAAAAAAAAAAAIiIhxAgAUhg</span><span class="se">\n</span><span class="s2">SGAAAAAAAAAAAIhEhxAgAUhgSGAAAAAAAAAAAGRkhxAgAUhgSGAAAAAAAAAAAABk</span><span class="se">\n</span><span class="s2">MBMGA1UdIAQMMAowCAYGZ4EMAQIBMDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9j</span><span class="se">\n</span><span class="s2">LnBraS5nb29nL3dyMi85VVZiTjB3NUU2WS5jcmwwggEMBgorBgEEAdZ5AgQCBIH9</span><span class="se">\n</span><span class="s2">BIH6APgAfgBZbmwzhpSyWXKiVsig6N2QSnboCD3ahzsBCDgoFDzuWQAAAaIr0LlK</span><span class="se">\n</span><span class="s2">AAgAAAUANYQrwgQDAEcwRQIhAOXpTa/I9k5fl09HfsEufWgKD9xZtqn2Nvf8qGpw</span><span class="se">\n</span><span class="s2">NAJUAiB+JjCEK9KJm9ls3VVjwSdTXMOBZAKqEHr9u38o2z1fQwB2AAAaXRocLZN1</span><span class="se">\n</span><span class="s2">tkhVePgvcaGubu85fSl8iuMVe8re4aAeAAABoivQumcAAAQDAEcwRQIhAP3M/opC</span><span class="se">\n</span><span class="s2">pI4Zv1WbkKjpzojwV79IKUc7TNA8Y/U20lgvAiAees0I6e1etUPcfDxvhEYetRDs</span><span class="se">\n</span><span class="s2">z5WEWfvEyEO4a9EUJTANBgkqhkiG9w0BAQsFAAOCAQEAbAvah7o0lOnLotLAT9i+</span><span class="se">\n</span><span class="s2">8FxdBpGKkAuJJ36mGUeP0OmXit2OIXcM5bxZDpyhdJoCOtRSqfbmmM0PxpnM00y9</span><span class="se">\n</span><span class="s2">2o7W6P1agzcvxKe2jD0j3+E2JZxVBITbRuWoGr0r9dUwmqCgIXYHllGFywuwcD/r</span><span class="se">\n</span><span class="s2">CKBO2J3z5obSiTAlHfAzCwDEmGR450ETXgkPLaP3Cxa8yzONPCeWA4EmUdLtsVsY</span><span class="se">\n</span><span class="s2">y/jABOt8b+DVLJYT1Xb5n+y39zwRXxQxLcmCCGeIiddwspFhL5k0/3NpQZCseMcg</span><span class="se">\n</span><span class="s2">rEZl88Vgvojiiam5hrMuMd4HsN057TkdR6XDmsi2k6TTHaN7C7/RvQfnK0hEVL9J</span><span class="se">\n</span><span class="s2">ew==</span><span class="se">\n</span><span class="s2">-----END CERTIFICATE-----</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"-----BEGIN CERTIFICATE-----</span><span class="se">\n</span><span class="s2">MIIFCzCCAvOgAwIBAgIQf/AFoHxM3tEArZ1mpRB7mDANBgkqhkiG9w0BAQsFADBH</span><span class="se">\n</span><span class="s2">MQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2VzIExM</span><span class="se">\n</span><span class="s2">QzEUMBIGA1UEAxMLR1RTIFJvb3QgUjEwHhcNMjMxMjEzMDkwMDAwWhcNMjkwMjIw</span><span class="se">\n</span><span class="s2">MTQwMDAwWjA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNl</span><span class="se">\n</span><span class="s2">cnZpY2VzMQwwCgYDVQQDEwNXUjIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK</span><span class="se">\n</span><span class="s2">AoIBAQCp/5x/RR5wqFOfytnlDd5GV1d9vI+aWqxG8YSau5HbyfsvAfuSCQAWXqAc</span><span class="se">\n</span><span class="s2">+MGr+XgvSszYhaLYWTwO0xj7sfUkDSbutltkdnwUxy96zqhMt/TZCPzfhyM1IKji</span><span class="se">\n</span><span class="s2">aeKMTj+xWfpgoh6zySBTGYLKNlNtYE3pAJH8do1cCA8Kwtzxc2vFE24KT3rC8gIc</span><span class="se">\n</span><span class="s2">LrRjg9ox9i11MLL7q8Ju26nADrn5Z9TDJVd06wW06Y613ijNzHoU5HEDy01hLmFX</span><span class="se">\n</span><span class="s2">xRmpC5iEGuh5KdmyjS//V2pm4M6rlagplmNwEmceOuHbsCFx13ye/aoXbv4r+zgX</span><span class="se">\n</span><span class="s2">FNFmp6+atXDMyGOBOozAKql2N87jAgMBAAGjgf4wgfswDgYDVR0PAQH/BAQDAgGG</span><span class="se">\n</span><span class="s2">MB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjASBgNVHRMBAf8ECDAGAQH/</span><span class="se">\n</span><span class="s2">AgEAMB0GA1UdDgQWBBTeGx7teRXUPjckwyG77DQ5bUKyMDAfBgNVHSMEGDAWgBTk</span><span class="se">\n</span><span class="s2">rysmcRorSCeFL1JmLO/wiRNxPjA0BggrBgEFBQcBAQQoMCYwJAYIKwYBBQUHMAKG</span><span class="se">\n</span><span class="s2">GGh0dHA6Ly9pLnBraS5nb29nL3IxLmNydDArBgNVHR8EJDAiMCCgHqAchhpodHRw</span><span class="se">\n</span><span class="s2">Oi8vYy5wa2kuZ29vZy9yL3IxLmNybDATBgNVHSAEDDAKMAgGBmeBDAECATANBgkq</span><span class="se">\n</span><span class="s2">hkiG9w0BAQsFAAOCAgEARXWL5R87RBOWGqtY8TXJbz3S0DNKhjO6V1FP7sQ02hYS</span><span class="se">\n</span><span class="s2">TL8Tnw3UVOlIecAwPJQl8hr0ujKUtjNyC4XuCRElNJThb0Lbgpt7fyqaqf9/qdLe</span><span class="se">\n</span><span class="s2">SiDLs/sDA7j4BwXaWZIvGEaYzq9yviQmsR4ATb0IrZNBRAq7x9UBhb+TV+PfdBJT</span><span class="se">\n</span><span class="s2">DhEl05vc3ssnbrPCuTNiOcLgNeFbpwkuGcuRKnZc8d/KI4RApW//mkHgte8y0YWu</span><span class="se">\n</span><span class="s2">ryUJ8GLFbsLIbjL9uNrizkqRSvOFVU6xddZIMy9vhNkSXJ/UcZhjJY1pXAprffJB</span><span class="se">\n</span><span class="s2">vei7j+Qi151lRehMCofa6WBmiA4fx+FOVsV2/7R6V2nyAiIJJkEd2nSi5SnzxJrl</span><span class="se">\n</span><span class="s2">Xdaqev3htytmOPvoKWa676ATL/hzfvDaQBEcXd2Ppvy+275W+DKcH0FBbX62xevG</span><span class="se">\n</span><span class="s2">iza3F4ydzxl6NJ8hk8R+dDXSqv1MbRT1ybB5W0k8878XSOjvmiYTDIfyc9acxVJr</span><span class="se">\n</span><span class="s2">Y/cykHipa+te1pOhv7wYPYtZ9orGBV5SGOJm4NrB3K1aJar0RfzxC3ikr7Dyc6Qw</span><span class="se">\n</span><span class="s2">qDTBU39CluVIQeuQRgwG3MuSxl7zRERDRilGoKb8uY45JzmxWuKxrfwT/478JuHU</span><span class="se">\n</span><span class="s2">/oTxUFqOl2stKnn7QGTq8z29W+GgBLCXSBxC9epaHM0myFH/FJlniXJfHeytWt0=</span><span class="se">\n</span><span class="s2">-----END CERTIFICATE-----</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"-----BEGIN CERTIFICATE-----</span><span class="se">\n</span><span class="s2">MIIFYjCCBEqgAwIBAgIQd70NbNs2+RrqIQ/E8FjTDTANBgkqhkiG9w0BAQsFADBX</span><span class="se">\n</span><span class="s2">MQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEQMA4GA1UE</span><span class="se">\n</span><span class="s2">CxMHUm9vdCBDQTEbMBkGA1UEAxMSR2xvYmFsU2lnbiBSb290IENBMB4XDTIwMDYx</span><span class="se">\n</span><span class="s2">OTAwMDA0MloXDTI4MDEyODAwMDA0MlowRzELMAkGA1UEBhMCVVMxIjAgBgNVBAoT</span><span class="se">\n</span><span class="s2">GUdvb2dsZSBUcnVzdCBTZXJ2aWNlcyBMTEMxFDASBgNVBAMTC0dUUyBSb290IFIx</span><span class="se">\n</span><span class="s2">MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAthECix7joXebO9y/lD63</span><span class="se">\n</span><span class="s2">ladAPKH9gvl9MgaCcfb2jH/76Nu8ai6Xl6OMS/kr9rH5zoQdsfnFl97vufKj6bwS</span><span class="se">\n</span><span class="s2">iV6nqlKr+CMny6SxnGPb15l+8Ape62im9MZaRw1NEDPjTrETo8gYbEvs/AmQ351k</span><span class="se">\n</span><span class="s2">KSUjB6G00j0uYODP0gmHu81I8E3CwnqIiru6z1kZ1q+PsAewnjHxgsHA3y6mbWwZ</span><span class="se">\n</span><span class="s2">DrXYfiYaRQM9sHmklCitD38m5agI/pboPGiUU+6DOogrFZYJsuB6jC511pzrp1Zk</span><span class="se">\n</span><span class="s2">j5ZPaK49l8KEj8C8QMALXL32h7M1bKwYUH+E4EzNktMg6TO8UpmvMrUpsyUqtEj5</span><span class="se">\n</span><span class="s2">cuHKZPfmghCN6J3Cioj6OGaK/GP5Afl4/Xtcd/p2h/rs37EOeZVXtL0m79YB0esW</span><span class="se">\n</span><span class="s2">CruOC7XFxYpVq9Os6pFLKcwZpDIlTirxZUTQAs6qzkm06p98g7BAe+dDq6dso499</span><span class="se">\n</span><span class="s2">iYH6TKX/1Y7DzkvgtdizjkXPdsDtQCv9Uw+wp9U7DbGKogPeMa3Md+pvez7W35Ei</span><span class="se">\n</span><span class="s2">Eua++tgy/BBjFFFy3l3WFpO9KWgz7zpm7AeKJt8T11dleCfeXkkUAKIAf5qoIbap</span><span class="se">\n</span><span class="s2">sZWwpbkNFhHax2xIPEDgfg1azVY80ZcFuctL7TlLnMQ/0lUTbiSw1nH69MG6zO0b</span><span class="se">\n</span><span class="s2">9f6BQdgAmD06yK56mDcYBZUCAwEAAaOCATgwggE0MA4GA1UdDwEB/wQEAwIBhjAP</span><span class="se">\n</span><span class="s2">BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTkrysmcRorSCeFL1JmLO/wiRNxPjAf</span><span class="se">\n</span><span class="s2">BgNVHSMEGDAWgBRge2YaRQ2XyolQL30EzTSo//z9SzBgBggrBgEFBQcBAQRUMFIw</span><span class="se">\n</span><span class="s2">JQYIKwYBBQUHMAGGGWh0dHA6Ly9vY3NwLnBraS5nb29nL2dzcjEwKQYIKwYBBQUH</span><span class="se">\n</span><span class="s2">MAKGHWh0dHA6Ly9wa2kuZ29vZy9nc3IxL2dzcjEuY3J0MDIGA1UdHwQrMCkwJ6Al</span><span class="se">\n</span><span class="s2">oCOGIWh0dHA6Ly9jcmwucGtpLmdvb2cvZ3NyMS9nc3IxLmNybDA7BgNVHSAENDAy</span><span class="se">\n</span><span class="s2">MAgGBmeBDAECATAIBgZngQwBAgIwDQYLKwYBBAHWeQIFAwIwDQYLKwYBBAHWeQIF</span><span class="se">\n</span><span class="s2">AwMwDQYJKoZIhvcNAQELBQADggEBADSkHrEoo9C0dhemMXoh6dFSPsjbdBZBiLg9</span><span class="se">\n</span><span class="s2">NR3t5P+T4Vxfq7vqfM/b5A3Ri1fyJm9bvhdGaJQ3b2t6yMAYN/olUazsaL+yyEn9</span><span class="se">\n</span><span class="s2">WprKASOshIArAoyZl+tJaox118fessmXn1hIVw41oeQa1v1vg4Fv74zPl6/AhSrw</span><span class="se">\n</span><span class="s2">9U5pCZEt4Wi4wStz6dTZ/CLANx8LZh1J7QJVj2fhMtfTJr9w4z30Z209fOU0iOMy</span><span class="se">\n</span><span class="s2">+qduBmpvvYuR7hZL6Dupszfnw0Skfths18dG9ZKb59UhvmaSGZRVbNQpsg3BZlvi</span><span class="se">\n</span><span class="s2">d0lIKO2d1xozclOzgjXPYovJJIultzkMu34qQb9Sz/yilrbCgj8=</span><span class="se">\n</span><span class="s2">-----END CERTIFICATE-----</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="p">],</span>
+          <span class="s2">"versions"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"-SSLv2"</span><span class="p">,</span>
+            <span class="s2">"-SSLv3"</span><span class="p">,</span>
+            <span class="s2">"-TLSv1"</span><span class="p">,</span>
+            <span class="s2">"-TLSv1.1"</span><span class="p">,</span>
+            <span class="s2">"TLSv1.2"</span><span class="p">,</span>
+            <span class="s2">"TLSv1.3"</span>
+          <span class="p">],</span>
+          <span class="s2">"kex_groups"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"X25519MLKEM768"</span><span class="p">,</span>
+            <span class="s2">"MLKEM1024"</span>
+          <span class="p">],</span>
+          <span class="s2">"dhparams"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"ciphers"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+              <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.2"</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ECDHE-RSA-AES128-GCM-SHA256"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.2"</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ECDHE-RSA-CHACHA20-POLY1305"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.2"</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ECDHE-RSA-AES256-GCM-SHA384"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.3"</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"TLS_AES_128_GCM_SHA256"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.3"</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"TLS_AES_256_GCM_SHA384"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.3"</span><span class="p">,</span>
+              <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"TLS_CHACHA20_POLY1305_SHA256"</span>
+            <span class="p">}</span>
+          <span class="p">],</span>
+          <span class="s2">"acceptable_cas"</span><span class="p">:</span> <span class="p">[],</span>
+          <span class="s2">"ja3s"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
+          <span class="s2">"cert"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"sig_alg"</span><span class="p">:</span> <span class="s2">"sha256WithRSAEncryption"</span><span class="p">,</span>
+            <span class="s2">"issued"</span><span class="p">:</span> <span class="s2">"20261130083707Z"</span><span class="p">,</span>
+            <span class="s2">"expires"</span><span class="p">:</span> <span class="s2">"20270222083706Z"</span><span class="p">,</span>
+            <span class="s2">"expired"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="s2">"extensions"</span><span class="p">:</span> <span class="p">[</span>
+              <span class="p">{</span>
+                <span class="s2">"critical"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">x03</span><span class="se">\\</span><span class="s2">x02</span><span class="se">\\</span><span class="s2">x05</span><span class="se">\\</span><span class="s2">xa0"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"keyUsage"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"***"</span><span class="p">:</span> <span class="s2">"0</span><span class="se">\\</span><span class="s2">n</span><span class="se">\\</span><span class="s2">x06</span><span class="se">\\</span><span class="s2">x08+</span><span class="se">\\</span><span class="s2">x06</span><span class="se">\\</span><span class="s2">x01</span><span class="se">\\</span><span class="s2">x05</span><span class="se">\\</span><span class="s2">x05</span><span class="se">\\</span><span class="s2">x07</span><span class="se">\\</span><span class="s2">x03</span><span class="se">\\</span><span class="s2">x01"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"extendedKeyUsage"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"***"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"0</span><span class="se">\\</span><span class="s2">x00"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"basicConstraints"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x14~</span><span class="se">\\</span><span class="s2">xc8</span><span class="se">\\</span><span class="s2">xc7</span><span class="se">\\</span><span class="s2">x15</span><span class="se">\\</span><span class="s2">xd9</span><span class="se">\\</span><span class="s2">x81u</span><span class="se">\\</span><span class="s2">xe3</span><span class="se">\\</span><span class="s2">x10</span><span class="se">\\</span><span class="s2">xa4</span><span class="se">\\</span><span class="s2">xe3</span><span class="se">\\</span><span class="s2">x1e</span><span class="se">\\</span><span class="s2">xae</span><span class="se">\\</span><span class="s2">x8a</span><span class="se">\\</span><span class="s2">xbb&lt;</span><span class="se">\\</span><span class="s2">xee</span><span class="se">\\</span><span class="s2">x12</span><span class="se">\\</span><span class="s2">xa8</span><span class="se">\\</span><span class="s2">xee"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"subjectKeyIdentifier"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"***"</span><span class="p">:</span> <span class="s2">"0</span><span class="se">\\</span><span class="s2">x16</span><span class="se">\\</span><span class="s2">x80</span><span class="se">\\</span><span class="s2">x14</span><span class="se">\\</span><span class="s2">xde</span><span class="se">\\</span><span class="s2">x1b</span><span class="se">\\</span><span class="s2">x1e</span><span class="se">\\</span><span class="s2">xedy</span><span class="se">\\</span><span class="s2">x15</span><span class="se">\\</span><span class="s2">xd4&gt;7$</span><span class="se">\\</span><span class="s2">xc3!</span><span class="se">\\</span><span class="s2">xbb</span><span class="se">\\</span><span class="s2">xec49mB</span><span class="se">\\</span><span class="s2">xb20"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"authorityKeyIdentifier"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"***"</span><span class="p">:</span> <span class="s2">"0</span><span class="se">\\</span><span class="s2">'0%</span><span class="se">\\</span><span class="s2">x06</span><span class="se">\\</span><span class="s2">x08+</span><span class="se">\\</span><span class="s2">x06</span><span class="se">\\</span><span class="s2">x01</span><span class="se">\\</span><span class="s2">x05</span><span class="se">\\</span><span class="s2">x05</span><span class="se">\\</span><span class="s2">x070</span><span class="se">\\</span><span class="s2">x02</span><span class="se">\\</span><span class="s2">x86</span><span class="se">\\</span><span class="s2">x19http://i.pki.goog/wr2.crt"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"authorityInfoAccess"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"0</span><span class="se">\\</span><span class="s2">x81</span><span class="se">\\</span><span class="s2">xa7</span><span class="se">\\</span><span class="s2">x82</span><span class="se">\\</span><span class="s2">ndns.google</span><span class="se">\\</span><span class="s2">x82</span><span class="se">\\</span><span class="s2">x0edns.google.com</span><span class="se">\\</span><span class="s2">x82</span><span class="se">\\</span><span class="s2">x10*.dns.google.com</span><span class="se">\\</span><span class="s2">x82</span><span class="se">\\</span><span class="s2">x0b8888.google</span><span class="se">\\</span><span class="s2">x82</span><span class="se">\\</span><span class="s2">x10dns64.dns.google</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x085</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x10 </span><span class="se">\\</span><span class="s2">x01H`H`</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x88</span><span class="se">\\</span><span class="s2">x88</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x10 </span><span class="se">\\</span><span class="s2">x01H`H`</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x88D</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x10 </span><span class="se">\\</span><span class="s2">x01H`H`</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00dd</span><span class="se">\\</span><span class="s2">x87</span><span class="se">\\</span><span class="s2">x10 </span><span class="se">\\</span><span class="s2">x01H`H`</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00d"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"subjectAltName"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"0</span><span class="se">\\</span><span class="s2">n0</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x06</span><span class="se">\\</span><span class="s2">x06g</span><span class="se">\\</span><span class="s2">x81</span><span class="se">\\</span><span class="s2">x0c</span><span class="se">\\</span><span class="s2">x01</span><span class="se">\\</span><span class="s2">x02</span><span class="se">\\</span><span class="s2">x01"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"certificatePolicies"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"0-0+</span><span class="se">\\</span><span class="s2">xa0)</span><span class="se">\\</span><span class="s2">xa0</span><span class="se">\\</span><span class="s2">'</span><span class="se">\\</span><span class="s2">x86%http://c.pki.goog/wr2/9UVbN0w5E6Y.crl"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"crlDistributionPoints"</span>
+              <span class="p">},</span>
+              <span class="p">{</span>
+                <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x81</span><span class="se">\\</span><span class="s2">xfa</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">xf8</span><span class="se">\\</span><span class="s2">x00~</span><span class="se">\\</span><span class="s2">x00Ynl3</span><span class="se">\\</span><span class="s2">x86</span><span class="se">\\</span><span class="s2">x94</span><span class="se">\\</span><span class="s2">xb2Yr</span><span class="se">\\</span><span class="s2">xa2V</span><span class="se">\\</span><span class="s2">xc8</span><span class="se">\\</span><span class="s2">xa0</span><span class="se">\\</span><span class="s2">xe8</span><span class="se">\\</span><span class="s2">xdd</span><span class="se">\\</span><span class="s2">x90Jv</span><span class="se">\\</span><span class="s2">xe8</span><span class="se">\\</span><span class="s2">x08=</span><span class="se">\\</span><span class="s2">xda</span><span class="se">\\</span><span class="s2">x87;</span><span class="se">\\</span><span class="s2">x01</span><span class="se">\\</span><span class="s2">x088(</span><span class="se">\\</span><span class="s2">x14&lt;</span><span class="se">\\</span><span class="s2">xeeY</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x01</span><span class="se">\\</span><span class="s2">xa2+</span><span class="se">\\</span><span class="s2">xd0</span><span class="se">\\</span><span class="s2">xb9J</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x05</span><span class="se">\\</span><span class="s2">x005</span><span class="se">\\</span><span class="s2">x84+</span><span class="se">\\</span><span class="s2">xc2</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x03</span><span class="se">\\</span><span class="s2">x00G0E</span><span class="se">\\</span><span class="s2">x02!</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">xe5</span><span class="se">\\</span><span class="s2">xe9M</span><span class="se">\\</span><span class="s2">xaf</span><span class="se">\\</span><span class="s2">xc8</span><span class="se">\\</span><span class="s2">xf6N_</span><span class="se">\\</span><span class="s2">x97OG~</span><span class="se">\\</span><span class="s2">xc1.}h</span><span class="se">\\</span><span class="s2">n</span><span class="se">\\</span><span class="s2">x0f</span><span class="se">\\</span><span class="s2">xdcY</span><span class="se">\\</span><span class="s2">xb6</span><span class="se">\\</span><span class="s2">xa9</span><span class="se">\\</span><span class="s2">xf66</span><span class="se">\\</span><span class="s2">xf7</span><span class="se">\\</span><span class="s2">xfc</span><span class="se">\\</span><span class="s2">xa8jp4</span><span class="se">\\</span><span class="s2">x02T</span><span class="se">\\</span><span class="s2">x02 ~&amp;0</span><span class="se">\\</span><span class="s2">x84+</span><span class="se">\\</span><span class="s2">xd2</span><span class="se">\\</span><span class="s2">x89</span><span class="se">\\</span><span class="s2">x9b</span><span class="se">\\</span><span class="s2">xd9l</span><span class="se">\\</span><span class="s2">xddUc</span><span class="se">\\</span><span class="s2">xc1</span><span class="se">\\</span><span class="s2">'S</span><span class="se">\\\\\\</span><span class="s2">xc3</span><span class="se">\\</span><span class="s2">x81d</span><span class="se">\\</span><span class="s2">x02</span><span class="se">\\</span><span class="s2">xaa</span><span class="se">\\</span><span class="s2">x10z</span><span class="se">\\</span><span class="s2">xfd</span><span class="se">\\</span><span class="s2">xbb</span><span class="se">\\</span><span class="s2">x7f(</span><span class="se">\\</span><span class="s2">xdb=_C</span><span class="se">\\</span><span class="s2">x00v</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x1a]</span><span class="se">\\</span><span class="s2">x1a</span><span class="se">\\</span><span class="s2">x1c-</span><span class="se">\\</span><span class="s2">x93u</span><span class="se">\\</span><span class="s2">xb6HUx</span><span class="se">\\</span><span class="s2">xf8/q</span><span class="se">\\</span><span class="s2">xa1</span><span class="se">\\</span><span class="s2">xaen</span><span class="se">\\</span><span class="s2">xef9})|</span><span class="se">\\</span><span class="s2">x8a</span><span class="se">\\</span><span class="s2">xe3</span><span class="se">\\</span><span class="s2">x15{</span><span class="se">\\</span><span class="s2">xca</span><span class="se">\\</span><span class="s2">xde</span><span class="se">\\</span><span class="s2">xe1</span><span class="se">\\</span><span class="s2">xa0</span><span class="se">\\</span><span class="s2">x1e</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x01</span><span class="se">\\</span><span class="s2">xa2+</span><span class="se">\\</span><span class="s2">xd0</span><span class="se">\\</span><span class="s2">xbag</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">x04</span><span class="se">\\</span><span class="s2">x03</span><span class="se">\\</span><span class="s2">x00G0E</span><span class="se">\\</span><span class="s2">x02!</span><span class="se">\\</span><span class="s2">x00</span><span class="se">\\</span><span class="s2">xfd</span><span class="se">\\</span><span class="s2">xcc</span><span class="se">\\</span><span class="s2">xfe</span><span class="se">\\</span><span class="s2">x8aB</span><span class="se">\\</span><span class="s2">xa4</span><span class="se">\\</span><span class="s2">x8e</span><span class="se">\\</span><span class="s2">x19</span><span class="se">\\</span><span class="s2">xbfU</span><span class="se">\\</span><span class="s2">x9b</span><span class="se">\\</span><span class="s2">x90</span><span class="se">\\</span><span class="s2">xa8</span><span class="se">\\</span><span class="s2">xe9</span><span class="se">\\</span><span class="s2">xce</span><span class="se">\\</span><span class="s2">x88</span><span class="se">\\</span><span class="s2">xf0W</span><span class="se">\\</span><span class="s2">xbfH)G;L</span><span class="se">\\</span><span class="s2">xd0&lt;c</span><span class="se">\\</span><span class="s2">xf56</span><span class="se">\\</span><span class="s2">xd2X/</span><span class="se">\\</span><span class="s2">x02 </span><span class="se">\\</span><span class="s2">x1ez</span><span class="se">\\</span><span class="s2">xcd</span><span class="se">\\</span><span class="s2">x08</span><span class="se">\\</span><span class="s2">xe9</span><span class="se">\\</span><span class="s2">xed^</span><span class="se">\\</span><span class="s2">xb5C</span><span class="se">\\</span><span class="s2">xdc|&lt;o</span><span class="se">\\</span><span class="s2">x84F</span><span class="se">\\</span><span class="s2">x1e</span><span class="se">\\</span><span class="s2">xb5</span><span class="se">\\</span><span class="s2">x10</span><span class="se">\\</span><span class="s2">xec</span><span class="se">\\</span><span class="s2">xcf</span><span class="se">\\</span><span class="s2">x95</span><span class="se">\\</span><span class="s2">x84Y</span><span class="se">\\</span><span class="s2">xfb</span><span class="se">\\</span><span class="s2">xc4</span><span class="se">\\</span><span class="s2">xc8C</span><span class="se">\\</span><span class="s2">xb8k</span><span class="se">\\</span><span class="s2">xd1</span><span class="se">\\</span><span class="s2">x14%"</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ct_precert_scts"</span>
+              <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="s2">"fingerprint"</span><span class="p">:</span> <span class="p">{</span>
+              <span class="s2">"sha256"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
+              <span class="s2">"sha1"</span><span class="p">:</span> <span class="s2">"***"</span>
+            <span class="p">},</span>
+            <span class="s2">"serial"</span><span class="p">:</span> <span class="mi">304527880335273554312358688789739677404</span><span class="p">,</span>
+            <span class="s2">"subject"</span><span class="p">:</span> <span class="p">{</span>
+              <span class="s2">"CN"</span><span class="p">:</span> <span class="s2">"dns.google"</span>
+            <span class="p">},</span>
+            <span class="s2">"pubkey"</span><span class="p">:</span> <span class="p">{</span>
+              <span class="s2">"***"</span><span class="p">:</span> <span class="s2">"rsa"</span><span class="p">,</span>
+              <span class="s2">"bits"</span><span class="p">:</span> <span class="mi">2048</span>
+            <span class="p">},</span>
+            <span class="s2">"issuer"</span><span class="p">:</span> <span class="p">{</span>
+              <span class="s2">"C"</span><span class="p">:</span> <span class="s2">"US"</span><span class="p">,</span>
+              <span class="s2">"CN"</span><span class="p">:</span> <span class="s2">"WR2"</span><span class="p">,</span>
+              <span class="s2">"O"</span><span class="p">:</span> <span class="s2">"Google Trust Services"</span>
+            <span class="p">}</span>
+          <span class="p">},</span>
+          <span class="s2">"cipher"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"x25519"</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"TLSv1.3"</span><span class="p">,</span>
+            <span class="s2">"bits"</span><span class="p">:</span> <span class="mi">256</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"TLS_AES_256_GCM_SHA384"</span>
+          <span class="p">},</span>
+          <span class="s2">"trust"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"revoked"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+            <span class="s2">"browser"</span><span class="p">:</span> <span class="n">null</span>
+          <span class="p">},</span>
+          <span class="s2">"handshake_states"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"before SSL initialization"</span><span class="p">,</span>
+            <span class="s2">"SSLv3/TLS write client hello"</span><span class="p">,</span>
+            <span class="s2">"SSLv3/TLS read server hello"</span><span class="p">,</span>
+            <span class="s2">"TLSv1.3 read encrypted extensions"</span><span class="p">,</span>
+            <span class="s2">"SSLv3/TLS read server certificate"</span><span class="p">,</span>
+            <span class="s2">"TLSv1.3 read server certificate verify"</span><span class="p">,</span>
+            <span class="s2">"SSLv3/TLS read finished"</span><span class="p">,</span>
+            <span class="s2">"SSLv3/TLS write change cipher spec"</span><span class="p">,</span>
+            <span class="s2">"SSLv3/TLS write finished"</span><span class="p">,</span>
+            <span class="s2">"SSL negotiation finished successfully"</span>
+          <span class="p">],</span>
+          <span class="s2">"alpn"</span><span class="p">:</span> <span class="p">[],</span>
+          <span class="s2">"ocsp"</span><span class="p">:</span> <span class="p">{}</span>
+        <span class="p">},</span>
+        <span class="s2">"hostnames"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span><span class="p">,</span>
+          <span class="s2">"dwh.us1.dev.ridewithvia.com"</span>
+        <span class="p">],</span>
+        <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"DSL"</span><span class="p">,</span>
+        <span class="s2">"location"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mountain View"</span><span class="p">,</span>
+          <span class="s2">"region_code"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">,</span>
+          <span class="s2">"area_code"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"longitude"</span><span class="p">:</span> <span class="o">-</span><span class="mf">122.11746</span><span class="p">,</span>
+          <span class="s2">"country_name"</span><span class="p">:</span> <span class="s2">"United States"</span><span class="p">,</span>
+          <span class="s2">"country_code"</span><span class="p">:</span> <span class="s2">"US"</span><span class="p">,</span>
+          <span class="s2">"latitude"</span><span class="p">:</span> <span class="mf">38.00881</span>
+        <span class="p">},</span>
+        <span class="s2">"ip"</span><span class="p">:</span> <span class="mi">134744072</span><span class="p">,</span>
+        <span class="s2">"domains"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span><span class="p">,</span>
+          <span class="s2">"ridewithvia.com"</span>
+        <span class="p">],</span>
+        <span class="s2">"hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1567986154</span><span class="p">,</span>
+        <span class="s2">"os"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+        <span class="s2">"asn"</span><span class="p">:</span> <span class="s2">"AS15169"</span><span class="p">,</span>
+        <span class="s2">"transport"</span><span class="p">:</span> <span class="s2">"tcp"</span><span class="p">,</span>
+        <span class="s2">"ip_str"</span><span class="p">:</span> <span class="s2">"8.8.8.8"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="s2">"udp"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"fp"</span><span class="p">:</span> <span class="s2">"u1_64_df,id0"</span><span class="p">,</span>
+          <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">"4500003f000040003b11d134002b8966"</span>
+        <span class="p">},</span>
+        <span class="s2">"hash"</span><span class="p">:</span> <span class="o">-</span><span class="mi">506754467</span><span class="p">,</span>
+        <span class="s2">"opts"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"timestamp"</span><span class="p">:</span> <span class="s2">"2026-12-20T09:07:13.767349"</span><span class="p">,</span>
+        <span class="s2">"isp"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"QUIC Protocol</span><span class="se">\n</span><span class="s2">Versions: 1, draft-29"</span><span class="p">,</span>
+        <span class="s2">"asn"</span><span class="p">:</span> <span class="s2">"AS15169"</span><span class="p">,</span>
+        <span class="s2">"port"</span><span class="p">:</span> <span class="mi">443</span><span class="p">,</span>
+        <span class="s2">"hostnames"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span>
+        <span class="p">],</span>
+        <span class="s2">"location"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mountain View"</span><span class="p">,</span>
+          <span class="s2">"region_code"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">,</span>
+          <span class="s2">"area_code"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+          <span class="s2">"longitude"</span><span class="p">:</span> <span class="o">-</span><span class="mf">122.11746</span><span class="p">,</span>
+          <span class="s2">"country_name"</span><span class="p">:</span> <span class="s2">"United States"</span><span class="p">,</span>
+          <span class="s2">"country_code"</span><span class="p">:</span> <span class="s2">"US"</span><span class="p">,</span>
+          <span class="s2">"latitude"</span><span class="p">:</span> <span class="mf">38.00881</span>
+        <span class="p">},</span>
+        <span class="s2">"ip"</span><span class="p">:</span> <span class="mi">134744072</span><span class="p">,</span>
+        <span class="s2">"domains"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="s2">"dns.google"</span>
+        <span class="p">],</span>
+        <span class="s2">"org"</span><span class="p">:</span> <span class="s2">"Google LLC"</span><span class="p">,</span>
+        <span class="s2">"os"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+        <span class="s2">"_shodan"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"na"</span><span class="p">,</span>
+          <span class="s2">"module"</span><span class="p">:</span> <span class="s2">"quic"</span><span class="p">,</span>
+          <span class="s2">"ptr"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+          <span class="s2">"options"</span><span class="p">:</span> <span class="p">{},</span>
+          <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"7fe1d408-4f28-42c2-a581-2f969694f6b8"</span><span class="p">,</span>
+          <span class="s2">"crawler"</span><span class="p">:</span> <span class="s2">"***"</span>
+        <span class="p">},</span>
+        <span class="s2">"transport"</span><span class="p">:</span> <span class="s2">"udp"</span><span class="p">,</span>
+        <span class="s2">"ip_str"</span><span class="p">:</span> <span class="s2">"8.8.8.8"</span>
+      <span class="p">}</span>
+    <span class="p">],</span>
+    <span class="s2">"asn"</span><span class="p">:</span> <span class="s2">"AS15169"</span><span class="p">,</span>
+    <span class="s2">"ip_str"</span><span class="p">:</span> <span class="s2">"8.8.8.8"</span>
+  <span class="p">},</span>
+  <span class="s2">"raw"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+  <span class="s2">"inputs"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"shodan_lookuphost"</span><span class="p">:</span> <span class="s2">"8.8.8.8"</span>
+  <span class="p">},</span>
+  <span class="s2">"metrics"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">,</span>
+    <span class="s2">"package"</span><span class="p">:</span> <span class="s2">"fn_shodan"</span><span class="p">,</span>
+    <span class="s2">"package_version"</span><span class="p">:</span> <span class="s2">"2.0.1"</span><span class="p">,</span>
+    <span class="s2">"host"</span><span class="p">:</span> <span class="s2">"my.app.host"</span><span class="p">,</span>
+    <span class="s2">"execution_time_ms"</span><span class="p">:</span> <span class="mi">263</span><span class="p">,</span>
+    <span class="s2">"timestamp"</span><span class="p">:</span> <span class="s2">"2026-12-21 11:52:47"</span>
+  <span class="p">},</span>
+  <span class="s2">"shodan_vulns"</span><span class="p">:</span> <span class="s2">"None Found"</span><span class="p">,</span>
+  <span class="s2">"shodan_ports"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="mi">443</span><span class="p">,</span>
+    <span class="mi">53</span>
+  <span class="p">],</span>
+  <span class="s2">"shodan_url"</span><span class="p">:</span> <span class="s2">"https://www.shodan.io/host/8.8.8.8"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</p>
+</details>
+<details><summary>Example Function Input Script:</summary>
+<p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">inputs</span><span class="o">.</span><span class="n">shodan_lookuphost</span> <span class="o">=</span> <span class="n">artifact</span><span class="o">.</span><span class="n">value</span>
+</pre></div>
+</div>
+</p>
+</details>
+<details><summary>Example Function Post Process Script:</summary>
+<p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">append_artifact_description</span><span class="p">(</span><span class="n">the_artifact</span><span class="p">,</span> <span class="n">the_text</span><span class="p">):</span>
+<span class="w">  </span><span class="sd">"""Appends the_text to the_artifact.description"""</span>
+  
+  <span class="n">new_description</span> <span class="o">=</span> <span class="s2">""</span>
+  
+  <span class="k">if</span> <span class="n">the_artifact</span><span class="o">.</span><span class="n">description</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">current_description</span> <span class="o">=</span> <span class="kc">None</span>
+  <span class="k">else</span><span class="p">:</span>
+    <span class="n">current_description</span> <span class="o">=</span> <span class="n">the_artifact</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+  <span class="k">if</span> <span class="n">current_description</span><span class="p">:</span>
+    <span class="n">new_description</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{0}</span><span class="s2">&lt;br&gt;---&lt;br&gt;</span><span class="si">{1}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">current_description</span><span class="p">,</span> <span class="n">the_text</span><span class="p">)</span>
+
+  <span class="k">else</span><span class="p">:</span>
+    <span class="n">new_description</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">the_text</span><span class="p">)</span>
+
+  <span class="n">the_artifact</span><span class="o">.</span><span class="n">description</span> <span class="o">=</span> <span class="n">helper</span><span class="o">.</span><span class="n">createRichText</span><span class="p">(</span><span class="n">new_description</span><span class="p">)</span>
+
+<span class="n">comment</span> <span class="o">=</span> <span class="s2">"""&lt;b&gt;Shodan Host Lookup&lt;/b&gt; has complete</span>
+<span class="s2">            &lt;br&gt;&lt;b&gt;Found:&lt;/b&gt; &lt;b style="color:</span><span class="si">{found_color}</span><span class="s2">"&gt;</span><span class="si">{was_found}</span><span class="s2">&lt;/b&gt;</span>
+<span class="s2">            &lt;br&gt;&lt;b&gt;Artifact Type:&lt;/b&gt; </span><span class="si">{artifact_type}</span>
+<span class="s2">            &lt;br&gt;&lt;b&gt;Artifact Value:&lt;/b&gt; </span><span class="si">{artifact_value}</span><span class="s2">"""</span>
+
+<span class="k">if</span> <span class="n">results</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+  <span class="n">results_content</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="p">{})</span>
+  <span class="n">comment</span> <span class="o">=</span> <span class="n">comment</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">found_color</span><span class="o">=</span><span class="s2">"#ff402b"</span><span class="p">,</span> <span class="n">was_found</span><span class="o">=</span><span class="s2">"Yes"</span><span class="p">,</span> <span class="n">artifact_type</span><span class="o">=</span><span class="n">artifact</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">artifact_value</span><span class="o">=</span><span class="n">artifact</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;Organization:&lt;/b&gt; </span><span class="si">{0}</span><span class="s2">"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results_content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"org"</span><span class="p">,</span> <span class="s2">"Unknown"</span><span class="p">))</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;ISP:&lt;/b&gt; </span><span class="si">{0}</span><span class="s2">"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results_content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"isp"</span><span class="p">,</span> <span class="s2">"Unknown"</span><span class="p">))</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;Location:&lt;/b&gt; </span><span class="si">{0}</span><span class="s2">, </span><span class="si">{1}</span><span class="s2">"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results_content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"Unknown City"</span><span class="p">),</span> <span class="n">results_content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"country_name"</span><span class="p">,</span> <span class="s2">"Unknown Country"</span><span class="p">))</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;Vulnerabilities:&lt;/b&gt; </span><span class="si">{0}</span><span class="s2">"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results_content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vulns"</span><span class="p">,</span> <span class="s2">"None Found"</span><span class="p">))</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;Ports:&lt;/b&gt; </span><span class="si">{0}</span><span class="s2">"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results_content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ports"</span><span class="p">,</span> <span class="s2">"None Found"</span><span class="p">))</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;Link:&lt;/b&gt; &lt;a target='blank' href='</span><span class="si">{0}</span><span class="s2">'&gt;</span><span class="si">{0}</span><span class="s2">&lt;/a&gt;"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shodan_url"</span><span class="p">,</span> <span class="s2">"404"</span><span class="p">))</span>
+
+<span class="k">else</span><span class="p">:</span>
+  <span class="n">comment</span> <span class="o">=</span> <span class="n">comment</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">found_color</span><span class="o">=</span><span class="s2">"#45bc27"</span><span class="p">,</span> <span class="n">was_found</span><span class="o">=</span><span class="s2">"No"</span><span class="p">,</span> <span class="n">artifact_type</span><span class="o">=</span><span class="n">artifact</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">artifact_value</span><span class="o">=</span><span class="n">artifact</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+  <span class="n">comment</span> <span class="o">+=</span> <span class="s2">"""&lt;br&gt;&lt;b&gt;Reason:&lt;/b&gt; </span><span class="si">{reason}</span><span class="s2">"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">reason</span><span class="o">=</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reason"</span><span class="p">,</span> <span class="s2">"Not found in Shodan"</span><span class="p">))</span>
+  
+<span class="n">append_artifact_description</span><span class="p">(</span><span class="n">artifact</span><span class="p">,</span> <span class="n">comment</span><span class="p">)</span>
+<span class="n">incident</span><span class="o">.</span><span class="n">addNote</span><span class="p">(</span><span class="n">helper</span><span class="o">.</span><span class="n">createRichText</span><span class="p">(</span><span class="n">comment</span><span class="p">))</span>
+</pre></div>
+</div>
+</p>
+</details>
+</section>
+<hr class="docutils" />
+<section id="rules">
+<h2>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule Name</p></th>
+<th class="head"><p>Object</p></th>
+<th class="head"><p>Workflow Triggered</p></th>
+<th class="head"><p>Condition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Example: Shodan Host Lookup</p></td>
+<td><p>artifact</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">example_shodan_host_lookup</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">artifact.type</span> <span class="pre">equals</span> <span class="pre">IP</span> <span class="pre">Address</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="troubleshooting-support">
+<h2>Troubleshooting &amp; Support<a class="headerlink" href="#troubleshooting-support" title="Link to this heading">¶</a></h2>
+<p>Refer to the documentation listed in the Requirements section for troubleshooting information.</p>
+<section id="for-support">
+<h3>For Support<a class="headerlink" href="#for-support" title="Link to this heading">¶</a></h3>
+<p>This is a IBM Community provided app. Please search the Community <a class="reference external" href="https://ibm.biz/soarcommunity">ibm.biz/soarcommunity</a> for assistance.</p>
+</section>
 </section>
 </section>
 
@@ -652,23 +1238,23 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../fn_siemplify/README.html">
+          <a class="next-page" href="../rc_data_feed/README.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Siemplify</div>
+                <div class="title">Data Feed Extension</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../fn_shadowserver/README.html">
+          <a class="prev-page" href="../index.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Shadowserver</div>
+                <div class="title">Home</div>
                 
               </div>
             </a>
@@ -703,20 +1289,33 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Shodan</a><ul>
+<li><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
 <li><a class="reference internal" href="#release-notes">Release Notes</a></li>
-<li><a class="reference internal" href="#overview">Overview</a></li>
-<li><a class="reference internal" href="#requirements">Requirements</a></li>
-<li><a class="reference internal" href="#installation-app-host">Installation (App Host)</a></li>
-<li><a class="reference internal" href="#installation-integration-server">Installation (Integration Server)</a></li>
-<li><a class="reference internal" href="#uninstall">Uninstall</a></li>
-<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a><ul>
-<li><a class="reference internal" href="#resilient-action-status">Resilient Action Status</a></li>
-<li><a class="reference internal" href="#resilient-scripting-log">Resilient Scripting Log</a></li>
-<li><a class="reference internal" href="#resilient-logs">Resilient Logs</a></li>
-<li><a class="reference internal" href="#resilient-circuits">Resilient-Circuits</a></li>
+<li><a class="reference internal" href="#overview">Overview</a><ul>
+<li><a class="reference internal" href="#key-features">Key Features</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#support">Support</a></li>
+<li><a class="reference internal" href="#requirements">Requirements</a><ul>
+<li><a class="reference internal" href="#soar-platform">SOAR platform</a></li>
+<li><a class="reference internal" href="#cloud-pak-for-security">Cloud Pak for Security</a></li>
+<li><a class="reference internal" href="#proxy-server">Proxy Server</a></li>
+<li><a class="reference internal" href="#python-environment">Python Environment</a><ul>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#installation">Installation</a><ul>
+<li><a class="reference internal" href="#install">Install</a></li>
+<li><a class="reference internal" href="#app-configuration">App Configuration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#function-shodan-lookup">Function - Shodan Lookup</a></li>
+<li><a class="reference internal" href="#rules">Rules</a></li>
+<li><a class="reference internal" href="#troubleshooting-support">Troubleshooting &amp; Support</a><ul>
+<li><a class="reference internal" href="#for-support">For Support</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
