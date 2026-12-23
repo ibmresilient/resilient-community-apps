@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "microsoft_security_graph_alert_id": "da637727919412649530_-883158861"
+  },
+  "run_time": 0.4321234226226807,
+  "content": [
+    {
+      "comment": "Investigating the affected endpoint.",
+      "createdByDisplayName": "analyst@contoso.com",
+      "createdDateTime": "2024-01-15T10:00:00Z"
+    },
+    {
+      "comment": "Escalated to tier 2.",
+      "createdByDisplayName": "lead@contoso.com",
+      "createdDateTime": "2024-01-15T12:30:00Z"
+    }
+  ],
+  "success": true
+}

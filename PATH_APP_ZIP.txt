@@ -1,0 +1,1 @@
+https://na.artifactory.swg-devops.com/artifactory/sec-resilient-team-integrations-generic-local/fn_shodan/main/2.0/app-fn_shodan-2.0.2-55853.zip
