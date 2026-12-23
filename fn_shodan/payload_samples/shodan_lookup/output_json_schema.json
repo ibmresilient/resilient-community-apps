@@ -1,0 +1,675 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "reason": {},
+    "content": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "region_code": {
+          "type": "string"
+        },
+        "os": {},
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ip": {
+          "type": "integer"
+        },
+        "isp": {
+          "type": "string"
+        },
+        "area_code": {},
+        "longitude": {
+          "type": "number"
+        },
+        "last_update": {
+          "type": "string"
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "hostnames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "org": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "integer"
+              },
+              "opts": {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string"
+                  }
+                }
+              },
+              "timestamp": {
+                "type": "string"
+              },
+              "isp": {
+                "type": "string"
+              },
+              "tcp": {
+                "type": "object",
+                "properties": {
+                  "fp": {
+                    "type": "string"
+                  },
+                  "raw": {
+                    "type": "string"
+                  },
+                  "mptcp": {
+                    "type": "object",
+                    "properties": {
+                      "supported": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "_shodan": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string"
+                  },
+                  "module": {
+                    "type": "string"
+                  },
+                  "ptr": {
+                    "type": "boolean"
+                  },
+                  "options": {
+                    "type": "object",
+                    "properties": {
+                      "hostname": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "crawler": {
+                    "type": "string"
+                  }
+                }
+              },
+              "port": {
+                "type": "integer"
+              },
+              "hostnames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "link": {
+                "type": "string"
+              },
+              "location": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "region_code": {
+                    "type": "string"
+                  },
+                  "area_code": {},
+                  "longitude": {
+                    "type": "number"
+                  },
+                  "country_name": {
+                    "type": "string"
+                  },
+                  "country_code": {
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "type": "number"
+                  }
+                }
+              },
+              "dns": {
+                "type": "object",
+                "properties": {
+                  "resolver_hostname": {},
+                  "recursive": {
+                    "type": "boolean"
+                  },
+                  "resolver_id": {},
+                  "software": {}
+                }
+              },
+              "ip": {
+                "type": "integer"
+              },
+              "domains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "org": {
+                "type": "string"
+              },
+              "os": {},
+              "asn": {
+                "type": "string"
+              },
+              "transport": {
+                "type": "string"
+              },
+              "ip_str": {
+                "type": "string"
+              },
+              "udp": {
+                "type": "object",
+                "properties": {
+                  "fp": {
+                    "type": "string"
+                  },
+                  "raw": {
+                    "type": "string"
+                  }
+                }
+              },
+              "uptime": {
+                "type": "integer"
+              },
+              "http": {
+                "type": "object",
+                "properties": {
+                  "redirects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "host": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "title_hash": {
+                    "type": "integer"
+                  },
+                  "favicon": {
+                    "type": "object",
+                    "properties": {
+                      "hash": {
+                        "type": "integer"
+                      },
+                      "data": {
+                        "type": "string"
+                      },
+                      "location": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "html_hash": {
+                    "type": "integer"
+                  },
+                  "securitytxt": {},
+                  "title": {
+                    "type": "string"
+                  },
+                  "sitemap_hash": {},
+                  "headers_hash": {
+                    "type": "integer"
+                  },
+                  "html": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "server_hash": {
+                    "type": "integer"
+                  },
+                  "status": {
+                    "type": "integer"
+                  },
+                  "robots_hash": {},
+                  "components": {
+                    "type": "object",
+                    "properties": {
+                      "HTTP/3": {
+                        "type": "object",
+                        "properties": {
+                          "categories": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "HSTS": {
+                        "type": "object",
+                        "properties": {
+                          "categories": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "robots": {},
+                  "dom_hash": {
+                    "type": "integer"
+                  },
+                  "components_hash": {
+                    "type": "integer"
+                  },
+                  "host": {
+                    "type": "string"
+                  },
+                  "securitytxt_hash": {},
+                  "server": {
+                    "type": "string"
+                  },
+                  "headers": {
+                    "type": "object",
+                    "properties": {
+                      "cross-origin-opener-policy-report-only": {
+                        "type": "string"
+                      },
+                      "x-xss-protection": {
+                        "type": "string"
+                      },
+                      "content-security-policy": {
+                        "type": "string"
+                      },
+                      "x-content-type-options": {
+                        "type": "string"
+                      },
+                      "transfer-encoding": {
+                        "type": "string"
+                      },
+                      "age": {
+                        "type": "string"
+                      },
+                      "strict-transport-security": {
+                        "type": "string"
+                      },
+                      "vary": {
+                        "type": "string"
+                      },
+                      "expires": {
+                        "type": "string"
+                      },
+                      "server": {
+                        "type": "string"
+                      },
+                      "content-security-policy-report-only": {
+                        "type": "string"
+                      },
+                      "report-to": {
+                        "type": "string"
+                      },
+                      "cache-control": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string"
+                      },
+                      "x-frame-options": {
+                        "type": "string"
+                      },
+                      "alt-svc": {
+                        "type": "string"
+                      },
+                      "content-type": {
+                        "type": "string"
+                      },
+                      "accept-ranges": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "http3": {
+                    "type": "object",
+                    "properties": {
+                      "port": {
+                        "type": "integer"
+                      },
+                      "supported": {
+                        "type": "boolean"
+                      },
+                      "alt_svc": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "versions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "sitemap": {}
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ssl": {
+                "type": "object",
+                "properties": {
+                  "chain_sha256": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "jarm": {
+                    "type": "string"
+                  },
+                  "tlsext": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "***": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "chain": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "versions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "kex_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dhparams": {},
+                  "ciphers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "acceptable_cas": {
+                    "type": "array"
+                  },
+                  "ja3s": {
+                    "type": "string"
+                  },
+                  "cert": {
+                    "type": "object",
+                    "properties": {
+                      "sig_alg": {
+                        "type": "string"
+                      },
+                      "issued": {
+                        "type": "string"
+                      },
+                      "expires": {
+                        "type": "string"
+                      },
+                      "expired": {
+                        "type": "boolean"
+                      },
+                      "version": {
+                        "type": "integer"
+                      },
+                      "extensions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "critical": {
+                              "type": "boolean"
+                            },
+                            "data": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "***": {
+                              "type": [
+                                "boolean",
+                                "string"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "fingerprint": {
+                        "type": "object",
+                        "properties": {
+                          "sha256": {
+                            "type": "string"
+                          },
+                          "sha1": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "serial": {
+                        "type": "integer"
+                      },
+                      "subject": {
+                        "type": "object",
+                        "properties": {
+                          "CN": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "pubkey": {
+                        "type": "object",
+                        "properties": {
+                          "***": {
+                            "type": "string"
+                          },
+                          "bits": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "issuer": {
+                        "type": "object",
+                        "properties": {
+                          "C": {
+                            "type": "string"
+                          },
+                          "CN": {
+                            "type": "string"
+                          },
+                          "O": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "cipher": {
+                    "type": "object",
+                    "properties": {
+                      "group": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      },
+                      "bits": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "trust": {
+                    "type": "object",
+                    "properties": {
+                      "revoked": {
+                        "type": "boolean"
+                      },
+                      "browser": {}
+                    }
+                  },
+                  "handshake_states": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "alpn": {
+                    "type": "array"
+                  },
+                  "ocsp": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "asn": {
+          "type": "string"
+        },
+        "ip_str": {
+          "type": "string"
+        }
+      }
+    },
+    "raw": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "shodan_lookuphost": {
+          "type": "string"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "package_version": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "execution_time_ms": {
+          "type": "integer"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    },
+    "shodan_vulns": {
+      "type": "string"
+    },
+    "shodan_ports": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "shodan_url": {
+      "type": "string"
+    }
+  }
+}

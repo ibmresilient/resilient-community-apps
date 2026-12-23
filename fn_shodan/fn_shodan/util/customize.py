@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# <<PUT YOUR COPYRIGHT TEXT HERE>>
-# Generated with resilient-sdk v51.0.5.0.1475
+# (c) Copyright IBM Corp. 2018, 2026. All Rights Reserved.
+# Generated with resilient-sdk v51.0.9.2
 
 """Generate the SOAR customizations required for fn_shodan"""
 
@@ -49,7 +49,7 @@ def customization_data(client=None):
     Returns a Generator of ImportDefinitions (Customizations).
     Install them using `resilient-circuits customize`
 
-    IBM SOAR Platform Version: 51.0.0.0.9339
+    IBM SOAR Platform Version: 51.0.10.0.21014
 
     Contents:
     - Message Destinations:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# (c) Copyright IBM Corp. 2010, 2020. All Rights Reserved.
+# (c) Copyright IBM Corp. 2010, 2026. All Rights Reserved.
 # -*- coding: utf-8 -*-
 
 from setuptools import setup, find_packages
@@ -24,7 +24,7 @@ def snake_to_camel(word):
 setup(
     display_name='Shodan',
     name="fn_shodan",
-    version="2.0.1",
+    version="2.0.2",
     license='MIT',
     author='Resilient Labs',
     author_email='resil.labs@gmail.com',
@@ -36,10 +36,10 @@ You will need an API key for Shodan - https://developer.shodan.io/billing/signup
 """,
     install_requires=[
         "resilient_circuits>=51.0.0",
-        "resilient-lib>=37.2.215",
-        "shodan>=1.23.0",
-        "requests-file~=1.5; python_version<='3.6'"
+        "resilient-lib>=51.0.0",
+        "shodan>=1.31.0"
     ],
+    python_requires='>=3.11',
     packages=find_packages(),
     include_package_data=True,
     platforms="any",

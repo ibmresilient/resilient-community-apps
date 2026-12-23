@@ -1,1 +1,1 @@
-https://na.artifactory.swg-devops.com/artifactory/sec-resilient-team-integrations-generic-local/rc_data_feed/main/3.3/app-rc_data_feed-3.3.4-55352.zip
+https://na.artifactory.swg-devops.com/artifactory/sec-resilient-team-integrations-generic-local/fn_shodan/main/2.0/app-fn_shodan-2.0.2-55853.zip
